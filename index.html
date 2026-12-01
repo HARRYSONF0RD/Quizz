@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffcf3f">
+<title>Révise : le Soleil, source d'énergie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: encourageant, clair, comme un bon prof particulier
+   IDEA: la fiche de cours surlignée qui devient un jeu : chaque partie garde sa couleur de surligneur
+   PICTURE: soleil en tête, schémas du chapitre dans les questions et le mémo
+   COLOUR and TYPE: jaune soleil dominant, couleurs des 4 parties (turquoise, vert-jaune, orange, vert), Fredoka + Nunito
+   LAYOUT: une colonne centrée de 760px, onglets Réviser / Mémo, cartes de question */
+:root{--bg:#fff7dc;--sun:#ffcf3f;--ink:#1d1b2e;--card:#fff;--mute:#5d5a72;--line:#eadfb8;--acc:#d9480f;--ok:#2b8a3e;--ko:#c92a2a;--okbg:#e6f6ea;--kobg:#fdecec;--midbg:#fff1cc;--sky:#1f4e8c;--memo:#fff8e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16152b;--sun:#3a2f12;--ink:#f5f1e3;--card:#22213d;--mute:#b9b5cf;--line:#3a3860;--acc:#ff9f43;--ok:#69db7c;--ko:#ff8787;--okbg:#1d3a26;--kobg:#3f1f25;--midbg:#3a3016;--sky:#8fb8ff;--memo:#2b2a22}}
+:root[data-theme=dark]{--bg:#16152b;--sun:#3a2f12;--ink:#f5f1e3;--card:#22213d;--mute:#b9b5cf;--line:#3a3860;--acc:#ff9f43;--ok:#69db7c;--ko:#ff8787;--okbg:#1d3a26;--kobg:#3f1f25;--midbg:#3a3016;--sky:#8fb8ff;--memo:#2b2a22}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+header{background:var(--sun);padding:16px max(5vw,14px) 0}
+.hd{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.hd svg{width:60px;height:60px;flex:none}
+.sunrays{transform-origin:50px 50px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sunrays{animation:none}}
+h1{font:600 clamp(22px,4.6vw,34px)/1.08 Fredoka,system-ui,sans-serif;margin:0;text-wrap:balance}
+.sub{margin:2px 0 0;font-size:14px;opacity:.85}
+.tabs{max-width:760px;margin:12px auto 0;display:flex;gap:6px}
+.tabs button{border:0;background:transparent;color:var(--ink);font:600 17px Fredoka,system-ui,sans-serif;padding:10px 18px;border-radius:14px 14px 0 0;min-height:46px;cursor:pointer}
+.tabs button[aria-current=page]{background:var(--bg)}
+main{max-width:760px;margin:0 auto;padding:20px max(4vw,14px) 64px}
+h2{font:600 clamp(22px,4vw,28px)/1.15 Fredoka,system-ui,sans-serif;margin:0 0 8px}
+h3{font:600 19px/1.2 Fredoka,system-ui,sans-serif;margin:26px 0 10px}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 15px;font:700 15px Nunito,system-ui,sans-serif;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+.chip.pc[aria-pressed=true]{border-color:var(--pc);background:var(--pc)}
+.mdesc{color:var(--mute);font-size:15px;margin:8px 0 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(16px,4vw,28px);box-shadow:0 5px 0 var(--line)}
+.qcard{border-left:8px solid var(--pc)}
+.hero{text-align:left}.hero p{margin:0 0 6px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px 10px;margin-bottom:10px;align-items:center}
+.tag{font-size:13px;font-weight:800;color:var(--sky)}
+.ptag{font-size:13px;font-weight:800;color:var(--pc)}
+.rtag{font-size:13px;font-weight:800;background:var(--midbg);padding:2px 8px;border-radius:99px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:15px;font-weight:700}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 16px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.q{font:500 clamp(19px,3.4vw,24px)/1.3 Fredoka,system-ui,sans-serif;margin:0 0 16px}
+.hint{color:var(--mute);font-size:15px;margin:-8px 0 12px}
+.lt{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:.85em;vertical-align:.08em}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:11px 14px;font:700 17px/1.35 Nunito,system-ui,sans-serif;min-height:52px;cursor:pointer;width:100%;transition:border-color .15s,background .15s}
+.opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--line);font-size:14px}
+@media (hover:hover){.opt:hover:not(:disabled){border-color:var(--acc)}}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ko{border-color:var(--ko);background:var(--kobg)}
+.opt.sel{border-color:var(--sky);box-shadow:0 0 0 3px var(--sky) inset}
+.opt:disabled{cursor:default}.opt:disabled:not(.ok):not(.ko){opacity:.6}
+.assoc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
+.col{display:grid;gap:10px;align-content:start}
+.ad{font-weight:600;font-size:15px}
+@media (max-width:560px){.assoc{grid-template-columns:minmax(0,1fr)}.cl{display:flex;flex-wrap:wrap;gap:8px}.cl .opt{width:auto;min-height:46px;padding:8px 12px}}
+input[type=text],textarea{width:100%;font:600 17px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:transparent;color:var(--ink)}
+textarea{font-weight:400;resize:vertical}
+input.ok{border-color:var(--ok)}input.ko{border-color:var(--ko)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn{border:0;background:var(--acc);color:#fff;font:600 18px Fredoka,system-ui,sans-serif;border-radius:14px;padding:12px 22px;min-height:52px;cursor:pointer;margin-top:14px}
+.btn.big{font-size:21px;padding:14px 30px}
+.btn.alt{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:0 10px;justify-content:center}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:16px;display:none}
+.fb.ok{display:block;background:var(--okbg)}.fb.ko{display:block;background:var(--kobg)}.fb.mid{display:block;background:var(--midbg)}
+.fb>b{display:block;font-size:18px;margin-bottom:4px}
+.fb p{margin:8px 0 2px}.fb ul{margin:2px 0;padding-left:20px}
+.fb .model{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.memo{background:var(--memo);border-radius:10px;padding:8px 12px;font-size:15px}
+.again{font-weight:700;color:var(--sky)}
+.pairs{padding-left:18px}
+.fig{margin:0 0 14px;border-radius:16px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto;max-width:600px;margin:0 auto}
+.fig.small svg{max-width:440px}
+.fig.hide .nm{display:none}
+figcaption{font:600 16px Fredoka,system-ui,sans-serif;margin-bottom:6px}
+.score{font:600 clamp(48px,12vw,76px)/1 Fredoka,system-ui,sans-serif;color:var(--acc);margin:8px 0}
+.endc{text-align:center}.endc h3,.miss{text-align:left}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.stats div{background:var(--bg);border-radius:14px;padding:10px}.stats strong{display:block;font:600 26px Fredoka,system-ui,sans-serif}.stats span{font-size:14px;color:var(--mute)}
+.prof{background:var(--memo);border-radius:12px;padding:10px 14px}
+.miss{display:grid;gap:10px}
+.mi,.mn{border-left:5px solid var(--pc,var(--acc));padding:6px 12px;background:var(--bg);border-radius:8px}
+.mi p,.mn p{margin:4px 0}
+.map{display:grid;gap:12px}
+.mrow{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:start}
+.mp{font:600 15px Fredoka,system-ui,sans-serif;color:var(--pc);padding-top:4px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:2px solid var(--pc);border-radius:10px;padding:3px 9px;font-size:13px;font-weight:700}
+@media (max-width:520px){.mrow{grid-template-columns:minmax(0,1fr)}}
+.legend{color:var(--mute);font-size:14px}
+.reset{margin-top:28px;color:var(--mute);font-size:15px}.reset summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.lead{color:var(--mute)}
+.msec{border-top:6px solid var(--pc);padding-top:14px;margin-bottom:34px}
+.msec h2{color:var(--pc)}
+.mn{margin:10px 0;background:var(--card)}
+.mn strong{font-size:18px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+<div class="hd">
+<svg viewBox="0 0 100 100" aria-hidden="true"><g class="sunrays" fill="#e8590c"><path d="M50 2l5 14h-10z"/><path d="M50 98l5-14h-10z"/><path d="M2 50l14 5v-10z"/><path d="M98 50l-14 5v-10z"/><path d="M16 16l13 7-6 6z"/><path d="M84 84l-13-7 6-6z"/><path d="M84 16l-7 13-6-6z"/><path d="M16 84l7-13 6 6z"/></g><circle cx="50" cy="50" r="27" fill="#ffa62b"/><circle cx="44" cy="44" r="15" fill="#ffd166"/></svg>
+<div><h1>Le Soleil, notre source d'énergie</h1><p class="sub">Enseignement scientifique · thème 2</p></div>
+</div>
+<nav class="tabs" aria-label="Sections"><button type="button" data-t="rev" aria-current="page">Réviser</button><button type="button" data-t="memo">Mémo</button></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour utiliser le quiz.</noscript></main>
+<footer>Ta progression reste sur cet appareil, rien n'est envoyé sur internet.</footer>
+<script>
+{
+const FIG={};
+const P={1:"Du Soleil à la Terre",2:"Bilan radiatif",3:"Photosynthèse",4:"Énergie dans le vivant"};
+// Chaque notion : partie, explication, variantes (qcm / vf / trou)
+const B=[
+{p:1,e:"La Terre reçoit en moyenne 342 W/m² de puissance solaire.",v:[
+{q:"Quelle puissance solaire la Terre reçoit-elle en moyenne ?",a:"342 W/m²",w:["34 W/m²","1 361 W/m²","3 420 W/m²"]},
+{q:"En moyenne, chaque m² de Terre reçoit du Soleil une puissance de…",a:"342 W",w:["15 W","23,5 W","1 000 000 W"]},
+{vf:"La Terre reçoit en moyenne 342 W/m² de puissance solaire.",t:1},
+{vf:"La Terre reçoit en moyenne 15 W/m² de puissance solaire.",t:0},
+{trou:"La puissance solaire moyenne reçue par la Terre est de ___ W/m².",r:["342"]}]},
+{p:1,e:"Cette puissance permet d'expliquer la température moyenne actuelle sur Terre : 15 °C.",v:[
+{q:"Quelle est la température moyenne actuelle sur Terre ?",a:"15 °C",w:["0 °C","25 °C","-18 °C"]},
+{vf:"La puissance reçue du Soleil explique une température moyenne de 15 °C sur Terre.",t:1},
+{trou:"La température moyenne sur Terre est d'environ ___ °C.",r:["15"]}]},
+{p:1,e:"À cause de la forme ronde de la Terre, les rayons arrivent perpendiculaires à l'équateur et très inclinés aux pôles : l'énergie se répartit sur une plus grande surface, donc moins d'énergie par m². C'est la répartition latitudinale des climats.",v:[
+{q:"Pourquoi reçoit-on moins d'énergie par m² aux pôles qu'à l'équateur ?",a:"Les rayons arrivent inclinés et s'étalent sur une plus grande surface",w:["Les pôles sont plus loin du Soleil","La glace bloque les rayons","Il y a plus de gaz à effet de serre aux pôles"]},
+{q:"À l'équateur, comment arrivent les rayons du Soleil ?",a:"Presque perpendiculaires à la surface",w:["Très inclinés","Parallèles à la surface","Ils n'arrivent jamais"]},
+{q:"Comment appelle-t-on la répartition des climats due à la forme ronde de la Terre ?",a:"La répartition latitudinale",w:["Les saisons","L'effet de serre","L'équilibre radiatif"]},
+{vf:"Plus les rayons sont inclinés, plus l'énergie reçue par m² est élevée.",t:0},
+{vf:"La forme ronde de la Terre explique que l'énergie solaire n'est pas la même selon la latitude.",t:1},
+{trou:"La forme ronde de la Terre entraîne une répartition ___ des climats.",r:["latitudinale"]}]},
+{p:1,e:"L'axe de la Terre est incliné de 23,5°. C'est ce qui explique les saisons (et non la distance au Soleil).",v:[
+{q:"Qu'est-ce qui explique les saisons ?",a:"L'inclinaison de l'axe de la Terre",w:["La distance Terre-Soleil","L'effet de serre","La rotation en 24 h"]},
+{q:"De combien l'axe de la Terre est-il incliné ?",a:"23,5°",w:["15°","45°","90°"]},
+{vf:"Les saisons s'expliquent parce que la Terre est plus proche du Soleil en été.",t:0},
+{vf:"L'inclinaison de 23,5° de l'axe terrestre explique les saisons.",t:1},
+{trou:"L'axe de la Terre est incliné de ___ degrés.",r:["23,5","23.5"]},
+{trou:"L'inclinaison de l'axe de la Terre explique les ___.",r:["saisons","saison"]}]},
+{p:2,e:"Les rayons reçus par l'atmosphère et la surface ont deux possibilités : être absorbés ou être renvoyés (réfléchis).",v:[
+{q:"Que peuvent devenir les rayons solaires qui arrivent sur Terre ?",a:"Être absorbés ou renvoyés",w:["Être uniquement absorbés","Être transformés en glucose","Être stockés dans l'atmosphère pour toujours"]},
+{vf:"Les rayons solaires reçus peuvent être absorbés ou renvoyés.",t:1}]},
+{p:2,e:"L'albédo est le rapport entre l'énergie réfléchie et l'énergie reçue.",v:[
+{q:"Quelle est la définition de l'albédo ?",a:"Énergie réfléchie ÷ énergie reçue",w:["Énergie reçue ÷ énergie réfléchie","Énergie absorbée en W/m²","Température de la surface"]},
+{q:"Quelle grandeur mesure la part d'énergie renvoyée par une surface ?",a:"L'albédo",w:["L'effet de serre","La photosynthèse","La latitude"]},
+{trou:"Le rapport entre l'énergie réfléchie et l'énergie reçue s'appelle l'___.",r:["albedo","albédo"]}]},
+{p:2,e:"L'albédo est un nombre sans unité, compris entre 0 et 1.",v:[
+{q:"Entre quelles valeurs l'albédo est-il compris ?",a:"Entre 0 et 1",w:["Entre 0 et 100 W/m²","Entre -1 et 1","Entre 1 et 342"]},
+{q:"Quelle est l'unité de l'albédo ?",a:"Il n'a pas d'unité",w:["W/m²","°C","Joule"]},
+{vf:"L'albédo s'exprime en W/m².",t:0},
+{vf:"Un albédo de 0,8 est possible.",t:1},
+{vf:"Un albédo de 1,5 est possible.",t:0}]},
+{p:2,e:"Les surfaces claires (neige, glace) ont un albédo élevé et réfléchissent la majorité des rayons ; les surfaces sombres font l'inverse.",v:[
+{q:"Quelle surface a l'albédo le plus élevé ?",a:"La neige",w:["L'océan","Une forêt","Une route goudronnée"]},
+{q:"Quelle surface a l'albédo le plus faible ?",a:"Une route goudronnée",w:["La neige fraîche","La glace","Un nuage blanc"]},
+{vf:"Une surface sombre réfléchit la majorité des rayons.",t:0},
+{vf:"Les surfaces claires ont souvent un albédo élevé.",t:1}]},
+{p:2,e:"La Terre, à cause de sa surface réchauffée, émet des rayonnements infrarouges, invisibles pour l'être humain.",v:[
+{q:"Quel rayonnement la Terre émet-elle ?",a:"Des infrarouges",w:["Des ultraviolets","De la lumière visible","Des rayons X"]},
+{vf:"Les infrarouges émis par la Terre sont visibles à l'œil nu.",t:0},
+{trou:"La surface réchauffée de la Terre émet des rayonnements ___.",r:["infrarouges","infrarouge","ir"]}]},
+{p:2,e:"Les principaux gaz à effet de serre (GES) sont le CO₂, le CH₄ (méthane) et H₂O (vapeur d'eau).",v:[
+{q:"Lequel N'EST PAS un gaz à effet de serre du cours ?",a:"O₂ (dioxygène)",w:["CO₂","CH₄","H₂O"]},
+{q:"Que signifie « GES » ?",a:"Gaz à effet de serre",w:["Gaz émis par le Soleil","Glucose en solution","Gaz échangé par les sols"]},
+{q:"CH₄ est le nom chimique…",a:"du méthane",w:["du dioxyde de carbone","de la vapeur d'eau","du glucose"]},
+{vf:"La vapeur d'eau est un gaz à effet de serre.",t:1},
+{trou:"Le méthane a pour formule CH___ .",r:["4"]}]},
+{p:2,e:"Les GES absorbent les infrarouges émis par la Terre et en réémettent une partie vers la surface : c'est l'effet de serre, qui piège l'énergie sur Terre.",v:[
+{q:"Que font les gaz à effet de serre ?",a:"Ils absorbent les infrarouges de la Terre et en renvoient une partie vers la surface",w:["Ils réfléchissent la lumière du Soleil vers l'espace","Ils produisent du glucose","Ils détruisent les infrarouges"]},
+{q:"Comment s'appelle le processus qui piège l'énergie sur Terre grâce aux GES ?",a:"L'effet de serre",w:["L'albédo","La photosynthèse","La respiration"]},
+{vf:"Les GES renvoient une partie des infrarouges vers la surface de la Terre.",t:1},
+{trou:"Le processus qui piège l'énergie sur Terre s'appelle l'effet de ___.",r:["serre"]}]},
+{p:2,e:"L'énergie reçue par la Terre et celle réémise dans l'espace s'équilibrent : c'est l'équilibre radiatif.",v:[
+{q:"Quand l'énergie reçue et l'énergie réémise sont égales, on parle…",a:"d'équilibre radiatif",w:["d'effet de serre","d'albédo","de répartition latitudinale"]},
+{vf:"Le bilan entre énergie reçue et énergie réémise par la Terre est équilibré.",t:1},
+{trou:"Quand l'énergie reçue égale l'énergie réémise, on parle d'équilibre ___.",r:["radiatif"]}]},
+{p:3,e:"La photosynthèse se fait dans les chloroplastes, petits organites des cellules chlorophylliennes (feuilles, algues), qui contiennent la chlorophylle.",v:[
+{q:"Où se déroule la photosynthèse dans la cellule ?",a:"Dans les chloroplastes",w:["Dans le noyau","Dans les mitochondries","Dans la membrane"]},
+{q:"Comment s'appelle le pigment vert qui capte la lumière ?",a:"La chlorophylle",w:["Le chloroplaste","Le glucose","La mélanine"]},
+{vf:"Les chloroplastes contiennent de la chlorophylle, un pigment vert.",t:1},
+{vf:"La photosynthèse a lieu dans le noyau des cellules.",t:0},
+{trou:"La photosynthèse se fait dans de petits organites appelés ___.",r:["chloroplastes","chloroplaste"]},
+{trou:"Le pigment vert des chloroplastes est la ___.",r:["chlorophylle"]}]},
+{p:3,e:"Bilan : 6 CO₂ + 6 H₂O → C₆H₁₂O₆ (glucose) + 6 O₂, grâce à l'énergie lumineuse.",v:[
+{q:"Quels sont les réactifs de la photosynthèse ?",a:"CO₂ et eau (+ lumière)",w:["Glucose et dioxygène","Dioxygène et eau","CO₂ et glucose"]},
+{q:"Que produit la photosynthèse ?",a:"Du glucose et du dioxygène",w:["Du CO₂ et de l'eau","Du méthane","Uniquement de la chaleur"]},
+{q:"Quelle équation est celle de la photosynthèse ?",a:"6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂",w:["C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O","6 O₂ + 6 H₂O → C₆H₁₂O₆ + 6 CO₂","CO₂ + O₂ → C₆H₁₂O₆"]},
+{vf:"La photosynthèse rejette du dioxygène.",t:1},
+{vf:"La photosynthèse consomme du glucose.",t:0},
+{trou:"La molécule organique fabriquée par la photosynthèse est le ___.",r:["glucose"]}]},
+{p:3,e:"Le glucose est une molécule énergétique : sa structure peut être utilisée dans d'autres réactions (respiration, fermentation) pour obtenir de l'énergie.",v:[
+{q:"Pourquoi dit-on que le glucose est une molécule énergétique ?",a:"Il peut être utilisé dans d'autres réactions pour obtenir de l'énergie",w:["Il brille au soleil","Il absorbe les infrarouges","Il est un gaz à effet de serre"]},
+{vf:"Le glucose peut être utilisé dans la respiration pour obtenir de l'énergie.",t:1}]},
+{p:3,e:"Environ 1 % seulement de l'énergie reçue par la plante sert à la photosynthèse. Le reste est réfléchi, transmis, ou perdu en chaleur et par évaporation.",v:[
+{q:"Quelle part de l'énergie reçue la plante utilise-t-elle pour la photosynthèse ?",a:"Environ 1 %",w:["Environ 10 %","Environ 50 %","Presque 100 %"]},
+{vf:"Une plante utilise la majorité de l'énergie solaire reçue pour la photosynthèse.",t:0},
+{trou:"Seulement environ ___ % de l'énergie reçue sert à la photosynthèse.",r:["1"]}]},
+{p:3,e:"Les organismes photosynthétiques sont plus nombreux là où le rayonnement solaire est fort, mais la corrélation est imparfaite, surtout à cause de la dépendance à l'eau.",v:[
+{q:"Pourquoi la répartition de la photosynthèse ne suit-elle pas parfaitement l'ensoleillement ?",a:"Parce que la photosynthèse dépend aussi de l'eau",w:["Parce que les plantes n'aiment pas le Soleil","À cause de l'albédo des feuilles","Parce que la nuit dure 12 h"]},
+{vf:"Un désert très ensoleillé a forcément beaucoup de photosynthèse.",t:0}]},
+{p:4,e:"Les plantes sont autotrophes : elles fabriquent leur propre matière organique.",v:[
+{q:"Comment appelle-t-on un organisme qui fabrique sa propre matière organique ?",a:"Autotrophe",w:["Hétérotrophe","Décomposeur","Fossile"]},
+{q:"Une plante verte est un organisme…",a:"autotrophe",w:["hétérotrophe","décomposeur","carnivore"]},
+{vf:"Les plantes sont des organismes autotrophes.",t:1},
+{trou:"Un organisme qui fabrique sa propre matière organique est ___.",r:["autotrophe"]}]},
+{p:4,e:"Les hétérotrophes obtiennent leur matière organique en consommant d'autres êtres vivants : ils dépendent de la photosynthèse.",v:[
+{q:"Un lapin qui mange de l'herbe est un organisme…",a:"hétérotrophe",w:["autotrophe","chlorophyllien","décomposeur"]},
+{q:"L'être humain est…",a:"hétérotrophe",w:["autotrophe","photosynthétique","un décomposeur"]},
+{vf:"Les animaux dépendent indirectement de la photosynthèse.",t:1},
+{trou:"Un organisme qui doit consommer d'autres êtres vivants pour avoir de la matière organique est ___.",r:["heterotrophe","hétérotrophe"]}]},
+{p:4,e:"L'énergie est utilisée dans la respiration par tous les êtres vivants, même les plantes ; une partie est perdue sous forme de chaleur.",v:[
+{q:"Qui réalise la respiration ?",a:"Tous les êtres vivants, même les plantes",w:["Seulement les animaux","Seulement les plantes","Seulement les décomposeurs"]},
+{q:"Sous quelle forme une partie de l'énergie est-elle perdue dans le vivant ?",a:"De la chaleur",w:["De la lumière","Du glucose","Du CO₂ uniquement"]},
+{vf:"Les plantes ne respirent pas.",t:0}]},
+{p:4,e:"Les décomposeurs recyclent la matière organique morte en matière minérale, réutilisée par les plantes.",v:[
+{q:"Quel est le rôle des décomposeurs ?",a:"Transformer la matière organique morte en matière minérale",w:["Faire la photosynthèse","Produire du pétrole","Absorber les infrarouges"]},
+{vf:"La matière minérale produite par les décomposeurs est réutilisée par les plantes.",t:1},
+{trou:"Les organismes qui recyclent la matière organique morte sont les ___.",r:["decomposeurs","décomposeurs","decomposeur","décomposeur"]}]},
+{p:4,e:"Les énergies fossiles (charbon, pétrole…) viennent de matière organique morte enfouie sous terre qui a été transformée.",v:[
+{q:"D'où viennent le charbon et le pétrole ?",a:"De matière organique morte enfouie et transformée",w:["De roches volcaniques","Des gaz à effet de serre","Directement des rayons solaires"]},
+{q:"Comment appelle-t-on le charbon, le pétrole ou le gaz naturel ?",a:"Des énergies fossiles",w:["Des énergies renouvelables","Des décomposeurs","Des GES"]},
+{vf:"Les énergies fossiles proviennent à l'origine de l'énergie solaire captée par la photosynthèse.",t:1},
+{trou:"Le charbon et le pétrole sont des énergies ___.",r:["fossiles","fossile"]}]}
+];
+// Questions ouvertes (mode difficile) : idées attendues (k = mots-clés sans accents), o = précision bonus, pg = pièges
+const O=[
+{p:1,q:["Pourquoi fait-il plus froid aux pôles qu'à l'équateur ?","Explique pourquoi l'énergie reçue par m² diminue quand on va vers les pôles."],
+ i:[{n:"la forme ronde de la Terre",k:["ronde","rond","spher","forme","courbe"]},{n:"les rayons arrivent inclinés aux pôles (perpendiculaires à l'équateur)",k:["inclin","oblique","angle","perpendiculaire","penche"]},{n:"l'énergie se répartit sur une plus grande surface, donc moins d'énergie par m²",k:["surface","etal","repart","par m","dispers"]}],
+ pg:[[["distance","plus loin","eloign"],"Attention : ce n'est pas une question de distance au Soleil, mais d'angle d'arrivée des rayons."]],
+ e:"La Terre est ronde : à l'équateur les rayons arrivent perpendiculaires, aux pôles ils arrivent très inclinés. La même énergie s'étale alors sur une plus grande surface, donc il y a moins d'énergie par m²."},
+{p:1,q:["Qu'est-ce qui explique les saisons ?","Pourquoi y a-t-il des saisons sur Terre ?"],
+ i:[{n:"l'axe de la Terre est incliné",k:["inclin","penche","axe","bascul"]},{n:"l'angle de 23,5°",k:["23"],o:1}],
+ pg:[[["distance","plus proche","plus loin","eloign","rapproch"],"Attention : les saisons ne sont pas dues à la distance Terre-Soleil."]],
+ e:"Les saisons s'expliquent par l'inclinaison de l'axe de la Terre, de 23,5°."},
+{p:1,q:["Quelle puissance solaire la Terre reçoit-elle en moyenne, et quelle température cela explique-t-il ?"],
+ i:[{n:"342 W/m²",k:["342"]},{n:"une température moyenne de 15 °C",k:["15"]}],
+ e:"La Terre reçoit en moyenne 342 W/m², ce qui explique une température moyenne de 15 °C."},
+{p:2,q:["Qu'est-ce que l'albédo ?","Définis l'albédo d'une surface."],
+ i:[{n:"c'est un rapport (une division)",k:["rapport","quotient","divis","proportion","part ","fraction","pourcentage"]},{n:"l'énergie réfléchie (renvoyée)",k:["reflech","renvo","refle"]},{n:"l'énergie reçue",k:["recu","incident","arrive","totale"]},{n:"sans unité, entre 0 et 1",k:["0 et 1","sans unite","0 a 1"],o:1}],
+ e:"L'albédo est le rapport entre l'énergie réfléchie et l'énergie reçue par une surface. C'est un nombre sans unité, compris entre 0 et 1."},
+{p:2,q:["Pourquoi la neige a-t-elle un albédo élevé ?","Pourquoi une surface claire comme la glace a-t-elle un fort albédo ?"],
+ i:[{n:"c'est une surface claire",k:["clair","blanc"]},{n:"elle réfléchit la majorité des rayons",k:["reflech","renvo","refle"]}],
+ e:"La neige est une surface claire : elle réfléchit la majorité des rayons reçus, donc son albédo est élevé."},
+{p:2,q:["Explique le mécanisme de l'effet de serre.","Comment les gaz à effet de serre gardent-ils la chaleur sur Terre ?"],
+ i:[{n:"la Terre émet des infrarouges",k:["infrarouge","ir "]},{n:"les GES absorbent ces infrarouges",k:["absorb","captur","pieg","retien","bloqu"]},{n:"ils en réémettent une partie vers la surface",k:["reem","renvo","surface","sol ","vers la terre"]},{n:"des exemples de GES (CO₂, CH₄, H₂O)",k:["co2","ch4","methane","vapeur","h2o","dioxyde de carbone"],o:1}],
+ pg:[[["couche d ozone","ozone","trou"],"Attention : l'effet de serre n'a rien à voir avec la couche d'ozone."]],
+ e:"La Terre émet des infrarouges. Les gaz à effet de serre (CO₂, CH₄, H₂O) les absorbent et en réémettent une partie vers la surface : l'énergie est piégée, c'est l'effet de serre."},
+{p:2,q:["Cite trois gaz à effet de serre.","Quelles sont les principales molécules responsables de l'effet de serre ?"],
+ i:[{n:"le CO₂ (dioxyde de carbone)",k:["co2","dioxyde de carbone","gaz carbonique"]},{n:"le CH₄ (méthane)",k:["ch4","methane"]},{n:"la vapeur d'eau (H₂O)",k:["h2o","vapeur","eau"]}],
+ pg:[[["o2","oxygene","dioxygene"],"Attention : le dioxygène (O₂) n'est pas un gaz à effet de serre."]],
+ e:"Les principaux GES sont le CO₂ (dioxyde de carbone), le CH₄ (méthane) et H₂O (vapeur d'eau)."},
+{p:2,q:["Qu'est-ce que l'équilibre radiatif de la Terre ?"],
+ i:[{n:"l'énergie reçue du Soleil",k:["recu","absorb","arrive","soleil"]},{n:"l'énergie réémise vers l'espace",k:["reem","renvo","emi","espace","perd","reflech"]},{n:"les deux sont égales",k:["egal","equilibr","autant","meme","compens"]}],
+ e:"L'énergie reçue par la Terre et l'énergie qu'elle réémet vers l'espace sont égales : c'est l'équilibre radiatif."},
+{p:3,q:["Qu'est-ce que la photosynthèse ?","Explique ce que réalise la photosynthèse."],
+ i:[{n:"elle utilise l'énergie lumineuse",k:["lumi","solaire","soleil"]},{n:"du CO₂",k:["co2","dioxyde de carbone","gaz carbonique"]},{n:"de l'eau",k:["eau","h2o"]},{n:"elle produit de la matière organique (glucose)",k:["glucose","matiere organique","organique","sucre"]},{n:"elle rejette du dioxygène",k:["o2","dioxygene","oxygene"],o:1},{n:"elle a lieu dans les chloroplastes",k:["chloroplast","chlorophyll"],o:1}],
+ e:"La photosynthèse est une réaction chimique réalisée dans les chloroplastes : grâce à l'énergie lumineuse, elle transforme le CO₂ et l'eau en matière organique (glucose) et en dioxygène."},
+{p:3,q:["Où se déroule la photosynthèse ?","Dans quelles structures de la cellule se fait la photosynthèse ?"],
+ i:[{n:"dans les chloroplastes",k:["chloroplast"]},{n:"qui contiennent la chlorophylle",k:["chlorophylle"],o:1},{n:"des cellules chlorophylliennes (feuilles, algues)",k:["feuille","chlorophyllien","algue","vegetal"],o:1}],
+ pg:[[["noyau","mitochondri"],"Attention : ce n'est ni le noyau ni les mitochondries."]],
+ e:"La photosynthèse a lieu dans les chloroplastes, des organites des cellules chlorophylliennes (feuilles, algues) qui contiennent la chlorophylle."},
+{p:3,q:["Écris l'équation bilan de la photosynthèse."],
+ i:[{n:"6 CO₂",k:["6co2","6 co2"]},{n:"6 H₂O",k:["6h2o","6 h2o"]},{n:"C₆H₁₂O₆ (glucose)",k:["c6h12o6","glucose"]},{n:"6 O₂",k:["6o2","6 o2"]}],
+ e:"6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂"},
+{p:3,q:["Quelle part de l'énergie reçue une plante utilise-t-elle pour la photosynthèse ? Que devient le reste ?"],
+ i:[{n:"environ 1 %",k:["1%","1 pour"]},{n:"le reste est réfléchi ou transmis",k:["reflech","transmi","renvo"]},{n:"ou perdu en chaleur et par évaporation",k:["chaleur","evapor","perd"]}],
+ e:"Environ 1 % seulement. Le reste est réfléchi, transmis, ou perdu sous forme de chaleur et par évaporation."},
+{p:3,q:["Pourquoi la répartition des plantes ne correspond-elle pas parfaitement à l'ensoleillement ?"],
+ i:[{n:"la photosynthèse a aussi besoin d'eau",k:["eau","pluie","humid","precipit","sec","aride"]},{n:"un exemple : les déserts",k:["desert","sahara"],o:1}],
+ e:"La photosynthèse dépend aussi de l'eau : un désert très ensoleillé a peu de photosynthèse. La corrélation est donc imparfaite."},
+{p:4,q:["Quelle est la différence entre un organisme autotrophe et un hétérotrophe ?"],
+ i:[{n:"l'autotrophe fabrique sa propre matière organique",k:["fabrique","produi","propre","synthetis","cree"]},{n:"l'hétérotrophe consomme d'autres êtres vivants",k:["mange","consomm","nourri","depend"]},{n:"exemple : les plantes sont autotrophes",k:["plante","vegeta","arbre"],o:1}],
+ e:"Un autotrophe (une plante) fabrique sa propre matière organique par photosynthèse. Un hétérotrophe (un animal) doit consommer d'autres êtres vivants pour en obtenir."},
+{p:4,q:["Quel est le rôle des décomposeurs ?"],
+ i:[{n:"ils utilisent la matière organique morte",k:["mort","cadavre","dechet","debris"]},{n:"ils la transforment en matière minérale",k:["mineral","recycl"]},{n:"réutilisée par les plantes",k:["plante","photosynth","reutilis","vegeta"],o:1}],
+ e:"Les décomposeurs recyclent la matière organique morte en matière minérale, que les plantes réutilisent pour la photosynthèse."},
+{p:4,q:["D'où proviennent les énergies fossiles ?","Comment se sont formés le charbon et le pétrole ?"],
+ i:[{n:"de la matière organique (êtres vivants)",k:["organique","vegeta","etres vivants","plante","organisme","vivant"]},{n:"morte et enfouie sous terre",k:["enfoui","sous terre","sous la terre","enterr","sediment","sol"]},{n:"qui a été transformée au cours du temps",k:["transform","modifi","million","temps"],o:1}],
+ e:"Les énergies fossiles viennent de matière organique morte, enfouie sous terre, dont la composition s'est transformée au fil du temps."},
+{p:4,q:["Comment les êtres vivants utilisent-ils l'énergie de la matière organique ?"],
+ i:[{n:"par la respiration",k:["respir"]},{n:"une partie est perdue en chaleur",k:["chaleur"]},{n:"tous les êtres vivants, même les plantes",k:["tous","meme les plantes","plante"],o:1}],
+ e:"L'énergie de la matière organique est utilisée surtout par la respiration, chez tous les êtres vivants (même les plantes). Une partie est perdue sous forme de chaleur."}
+];
+const V="photosynthèse chloroplastes chloroplaste chlorophylle chlorophylliennes chlorophyllien albédo infrarouges infrarouge réfléchie réfléchi réfléchit réfléchissent perpendiculaires perpendiculaire inclinaison inclinés incliné inclinée latitudinale équateur pôles pôle atmosphère dioxyde carbone méthane dioxygène oxygène glucose autotrophe autotrophes hétérotrophe hétérotrophes décomposeurs décomposeur minérale organique fossiles fossile respiration évaporation énergie énergies équilibre radiatif saisons rayonnement rayonnements réémettent réémet réémise absorbent absorbe surface chaleur matière transformée enfouie sphérique végétaux végétale cellules feuilles système réchauffée température puissance lumière lumineuse rapport réaction chimique pétrole charbon renvoyée renvoyés reçue organisme organismes organiques vivant vivants vivante carbonique chimiques lumineux lumineuses surfaces inclinaisons absorber absorbé absorbée absorbés réfléchir renvoyer renvoie transformé transformer transforment transformation enfoui enfouies minéral minéraux minérales végétal végétales cellule feuille systèmes respirer respirent évaporer réchauffe réchauffent réchauffement rapports réactions énergétique énergétiques puissant températures saison équilibré équilibrée radiative atmosphérique inclinées lumières répartition répartie réparti décomposition décomposer décomposent fabriquer fabrique fabriquent consommer consomment produire produisent photosynthétique chlorophylliens latitude latitudes rayons émettent émise émis".split(" ");
+
+// Métadonnées des 22 notions (même ordre que B) : id, terme/définition (association), astuce mémo, schéma + lettres
+const X=[
+{id:"puissance",t:"342 W/m²",d:"Puissance solaire moyenne reçue par la Terre",m:"342, c'est environ le quart de la puissance reçue face au Soleil (≈ 1 360 W/m²) : la Terre est une sphère qui tourne, l'énergie se partage sur toute sa surface."},
+{id:"temp15",t:"15 °C",d:"Température moyenne actuelle sur Terre",m:"15 °C : une douce journée de printemps, c'est la moyenne de toute la planète."},
+{id:"latitude",t:"Répartition latitudinale",d:"Climats différents selon la latitude, à cause de la forme ronde de la Terre",m:"Lampe torche : tenue bien droite, elle fait un petit rond très lumineux ; penchée, une grande tache pâle. C'est pareil pour les rayons à l'équateur et aux pôles.",f:"globe",L:["A","B"]},
+{id:"saisons",t:"23,5°",d:"Inclinaison de l'axe de la Terre, qui explique les saisons",m:"Pense à une toupie penchée : c'est la pente de l'axe, pas la distance au Soleil, qui fait l'été et l'hiver.",f:"saisons",L:["A","B"]},
+{id:"absorbe",t:"Absorbés ou renvoyés",d:"Les deux devenirs possibles des rayons solaires reçus",m:"Un rayon qui arrive n'a que deux choix : rester (absorbé) ou repartir (renvoyé).",f:"albedo",L:["A","B"]},
+{id:"albedo_def",t:"Albédo",d:"Énergie réfléchie ÷ énergie reçue",m:"Albédo vient du latin « albus » = blanc : plus une surface est blanche, plus son albédo est grand.",f:"albedo",L:["A","B"]},
+{id:"albedo_range",t:"Entre 0 et 1",d:"Valeurs possibles de l'albédo, qui n'a pas d'unité",m:"0 = tout est absorbé (noir parfait), 1 = tout est renvoyé (miroir parfait)."},
+{id:"albedo_clair",t:"Surface claire",d:"Albédo élevé : réfléchit la majorité des rayons",m:"En été, un t-shirt blanc tient plus frais qu'un noir : il renvoie plus de lumière.",f:"albedo",L:["A","B"]},
+{id:"ir",t:"Infrarouges",d:"Rayonnement invisible émis par la surface réchauffée de la Terre",m:"« Infra » = en dessous : sous le rouge, donc invisible pour nos yeux (mais les caméras thermiques les voient).",f:"serre",L:["B"]},
+{id:"ges",t:"CO₂, CH₄, H₂O",d:"Principaux gaz à effet de serre",m:"Les 3 GES du cours : Carbone (CO₂), Méthane (CH₄), Vapeur d'eau (H₂O).",f:"serre",L:["D"]},
+{id:"serre",t:"Effet de serre",d:"Les GES renvoient une partie des infrarouges vers la surface",m:"Comme une couverture : elle ne produit pas de chaleur, elle retient celle que tu émets.",f:"serre",L:["B","C","D"]},
+{id:"equilibre",t:"Équilibre radiatif",d:"Énergie reçue = énergie réémise vers l'espace",m:"Comme un compte en banque stable : autant d'entrées que de sorties.",f:"serre",L:["A"]},
+{id:"chloro",t:"Chloroplaste",d:"Organite contenant la chlorophylle, où se fait la photosynthèse",m:"« Chloros » = vert en grec : chlorophylle et chloroplaste, c'est tout ce qui rend la feuille verte.",f:"photo",L:["A","D"]},
+{id:"bilan",t:"Photosynthèse",d:"CO₂ + eau + lumière → glucose + O₂",m:"« Photo » = lumière, « synthèse » = fabriquer. Pour l'équation : 6 CO₂ + 6 H₂O → 1 glucose + 6 O₂ (que des 6, sauf le glucose).",f:"photo",L:["B","C","D","E"]},
+{id:"glucose",t:"Glucose",d:"Molécule énergétique fabriquée par la photosynthèse",m:"Le glucose est la « batterie » de la plante : il stocke l'énergie du Soleil.",f:"photo",L:["D"]},
+{id:"un_pourcent",t:"1 %",d:"Part de l'énergie reçue réellement utilisée pour la photosynthèse",m:"Sur 100 rayons reçus par la feuille, un seul sert vraiment à fabriquer du glucose."},
+{id:"eau_corr",t:"Eau",d:"Ce qui rend imparfaite la corrélation entre ensoleillement et photosynthèse",m:"Le Sahara est très ensoleillé mais presque sans plantes : sans eau, pas de photosynthèse."},
+{id:"autotrophe",t:"Autotrophe",d:"Fabrique sa propre matière organique",m:"« Auto » = soi-même, « trophe » = nourriture : il se nourrit lui-même.",f:"chaine",L:["A"]},
+{id:"heterotrophe",t:"Hétérotrophe",d:"Mange d'autres êtres vivants pour obtenir sa matière organique",m:"« Hétéro » = autre : il se nourrit des autres.",f:"chaine",L:["B"]},
+{id:"respiration",t:"Respiration",d:"Utilise la matière organique pour obtenir de l'énergie, en dégageant de la chaleur",m:"La respiration, c'est presque l'inverse de la photosynthèse : glucose + O₂ → CO₂ + eau + énergie."},
+{id:"decomposeurs",t:"Décomposeurs",d:"Recyclent la matière organique morte en matière minérale",m:"Ce sont les recycleurs de la nature : champignons, bactéries, vers de terre.",f:"chaine",L:["C","D"]},
+{id:"fossiles",t:"Énergies fossiles",d:"Matière organique morte, enfouie et transformée",m:"Le pétrole, c'est de l'énergie solaire très ancienne, « mise en conserve » par la photosynthèse il y a des millions d'années.",f:"fossile",L:["A","B","C"]}
+];
+// Notion(s) visée(s) par chaque question ouverte (même ordre que O)
+const ON=["latitude","saisons","puissance","albedo_def","albedo_clair","serre","ges","equilibre","bilan","chloro","bilan","un_pourcent","eau_corr","autotrophe","decomposeurs","fossiles","respiration"];
+// Légendes des schémas : lettre → nom
+const FIGL={
+globe:{A:"Rayons perpendiculaires : énergie concentrée",B:"Rayons inclinés : énergie étalée"},
+saisons:{A:"Axe de rotation incliné",B:"Angle de 23,5°"},
+albedo:{A:"Surface claire : albédo élevé",B:"Surface sombre : albédo faible"},
+serre:{A:"Rayonnement solaire",B:"Infrarouges émis par la Terre",C:"Infrarouges réémis vers la surface",D:"Gaz à effet de serre (CO₂, CH₄, H₂O)"},
+photo:{A:"Lumière",B:"CO₂",C:"H₂O (eau)",D:"Glucose (matière organique)",E:"O₂ (dioxygène)"},
+chaine:{A:"Autotrophe : la plante",B:"Hétérotrophe : l'animal",C:"Décomposeurs",D:"Matière minérale"},
+fossile:{A:"Matière organique morte",B:"Enfouissement et transformation",C:"Charbon, pétrole : énergies fossiles"}
+};
+const FIGT={globe:"La Terre ronde et les rayons du Soleil",saisons:"L'inclinaison de la Terre",albedo:"L'albédo",serre:"L'effet de serre",photo:"La photosynthèse",chaine:"L'énergie dans le vivant",fossile:"La formation des énergies fossiles"};
+
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const SUB={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","²":"2"};
+const base=s=>String(s).replace(/[₀-₉²]/g,c=>SUB[c]).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const norm=s=>base(s).replace(/[^a-z0-9,.]/g,"");
+const txt=s=>" "+base(s).replace(/[’']/g," ").replace(/[^a-z0-9%,.]+/g," ").replace(/ %/g,"%").replace(/ \+ /g," ").trim()+" ";
+const has=(t,k)=>t.includes(" "+k);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VN=V.map(v=>[v,norm(v)]);
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[n]}
+// Vérifie l'orthographe des mots du cours et renvoie le texte corrigé pour l'analyse
+function spell(raw){
+ const msgs=[],seen=new Set();let t=txt(raw);
+ for(const w of raw.match(/[\p{L}]+/gu)||[]){
+  if(w.length<5)continue;const wl=w.toLowerCase(),wn=norm(w);if(seen.has(wl))continue;seen.add(wl);
+  const ex=VN.find(([,n])=>n==wn);
+  if(ex){if(/[^a-z]/.test(ex[0])&&wl!==ex[0])msgs.push(`« ${esc(w)} » s'écrit « ${esc(ex[0])} » (attention aux accents)`);continue}
+  if(VN.some(([,n])=>n==wn+"s"||n+"s"==wn||n==wn+"e"||n+"e"==wn))continue;
+  let best=null,bd=9;for(const [v,n] of VN){const d=lev(wn,n);if(d<bd){bd=d;best=[v,n]}}
+  if(best&&bd<=(wn.length>=8?2:1)){msgs.push(`« ${esc(w)} » → « ${esc(best[0])} »`);t=t.split(" "+wn).join(" "+best[1])}
+ }
+ return {msgs,t}}
+function analyse(o,raw){
+ const {msgs,t}=spell(raw),words=raw.trim().split(/\s+/).length;
+ const hit=x=>x.k.some(k=>has(t,k));
+ const req=o.i.filter(x=>!x.o),got=req.filter(hit),miss=req.filter(x=>!hit(x)),bonus=o.i.filter(x=>x.o&&!hit(x));
+ const traps=(o.pg||[]).filter(([ks])=>ks.some(k=>has(t,k))).map(x=>x[1]);
+ const r=got.length/req.length;let pts=r==1?1:r>=.5?.5:0;if(traps.length&&pts==1)pts=.5;
+ const tips=[];
+ if(words<4)tips.push("Réponds avec une phrase complète : c'est ce qu'on attend au contrôle.");
+ else{if(/^[a-zà-ÿ]/.test(raw.trim()))tips.push("Commence ta phrase par une majuscule.");if(!/[.!?]$/.test(raw.trim()))tips.push("N'oublie pas le point à la fin de la phrase.")}
+ const v=pts==1?pick(["Excellente réponse !","Réponse complète, bravo !","C'est exactement ça !"]):pts>0?pick(["Bon début, mais c'est incomplet.","Tu es sur la bonne piste.","Presque, il manque quelque chose."]):pick(["Ce n'est pas encore ça.","Réponse à revoir.","Pas tout à fait."]);
+ const L=(h,a)=>a.length?`<p><strong>${h}</strong></p><ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`:"";
+ const html=`<b>${v}</b>`+L("Bien vu :",got.map(x=>esc(x.n)))+L("Il manque :",miss.map(x=>esc(x.n)))+L("Attention :",traps.map(esc))
+  +L("Pour une réponse parfaite, ajoute :",bonus.map(x=>esc(x.n)))+L("Orthographe :",msgs)+L("Rédaction :",tips.map(esc))
+  +`<p class="model"><strong>Réponse modèle :</strong> ${esc(o.e)}</p>`;
+ return {pts,html}}
+// ===== Moteur d'apprentissage =====
+const $=s=>document.querySelector(s),app=$("#app");
+const PC={1:"#0b8f8f",2:"#6f8c0a",3:"#d9480f",4:"#2b8a3e"};
+const PF={1:"rgba(12,165,165,.32)",2:"rgba(163,198,20,.40)",3:"rgba(247,103,7,.30)",4:"rgba(47,158,68,.32)"};
+const FL={qcm:"QCM",vf:"Vrai ou faux",trou:"Mot à compléter",ouvert:"Réponse rédigée",schema:"Schéma",assoc:"Association"};
+const FLONG={qcm:"les questions à choix",vf:"le vrai ou faux",trou:"les mots à compléter",ouvert:"les réponses rédigées",schema:"les schémas",assoc:"les associations"};
+const GOOD=["Bravo !","Exact !","Bien joué !","Parfait !","C'est ça !"];
+const fmt2=n=>(Math.round(n*10)/10).toLocaleString("fr-FR");
+const figOK=k=>!!(k&&typeof FIG!="undefined"&&FIG[k]);
+B.forEach((b,i)=>{Object.assign(b,X[i]);b.qcm=b.v.filter(x=>x.q);b.vf=b.v.filter(x=>x.vf);b.trou=b.v.filter(x=>x.trou);b.ouv=[]});
+const BY={};B.forEach(b=>BY[b.id]=b);
+O.forEach((o,i)=>{o.n=ON[i];if(BY[o.n])BY[o.n].ouv.push(o)});
+
+// --- Sauvegarde locale (facultative : tout marche sans) ---
+const KEY="quizSoleil.v2";let S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ if(!S||typeof S!="object"||!S.it||typeof S.it!="object")S={it:{},fs:{},fr:{},n:0};S.fs=S.fs||{};S.fr=S.fr||{}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const ST=id=>{let s=S.it[id];if(!s||typeof s!="object")s=S.it[id]={b:0,s:0,k:0,d:0,lf:""};return s};
+const IV=[0,5*6e4,20*36e5,3*864e5,7*864e5,21*864e5]; // intervalles de la répétition espacée (boîtes 0 à 5)
+
+// --- Niveaux & formats ---
+const MODES={
+ smart:{n:"Parcours intelligent",d:"S'adapte à toi : questions simples au début, puis de plus en plus exigeantes. Les notions ratées reviennent au bon moment, sous une autre forme."},
+ facile:{n:"Facile",d:"QCM à 3 choix, vrai ou faux, schémas et associations.",f:["qcm","vf","schema","assoc"]},
+ moyen:{n:"Moyen",d:"QCM, vrai ou faux, schémas, associations et mots à compléter.",f:["qcm","vf","schema","assoc","trou"]},
+ difficile:{n:"Difficile",d:"Tu écris toi-même tes réponses : elles sont analysées et commentées.",f:["ouvert","trou"]}};
+const LV=[["schema","qcm","assoc","vf"],["qcm","vf","schema","trou"],["trou","schema","ouvert","qcm"],["ouvert","trou","schema"]];
+function avail(b,f){switch(f){case"qcm":return b.qcm.length>0;case"vf":return b.vf.length>0;case"trou":return b.trou.length>0;case"ouvert":return b.ouv.length>0;case"schema":return figOK(b.f)&&!!(b.L&&b.L.length);case"assoc":return true}return false}
+const rate=o=>Array.isArray(o)&&o[1]>0?(o[0]+1)/(o[1]+2):.5;
+function chooseFmt(b,lvl){
+ const smart=mode=="smart";const list=smart?LV[Math.max(0,Math.min(3,lvl))]:MODES[mode].f;
+ let c=list.filter(f=>avail(b,f));
+ if(!c.length)c=["qcm","vf","trou"].filter(f=>avail(b,f));
+ if(!c.length)c=["assoc"];
+ const l2=lastF.slice(-2);
+ const w=c.map((f,i)=>(.3+rate(S.fs[f])+rate(S.fr[f]))*(smart?1.6-.3*i:1)*(c.length>1&&l2.length==2&&l2[0]==f&&l2[1]==f?.15:1));
+ let r=Math.random()*w.reduce((a,x)=>a+x,0);for(let i=0;i<c.length;i++){r-=w[i];if(r<=0)return c[i]}return c[c.length-1]}
+
+// --- Session ---
+let mode="smart",sel=new Set([1,2,3,4]),Q=[],cur=null,sc=0,done=0,streak=0,best=0,missed=[],lastF=[],t0=0;
+try{const m=localStorage.getItem(KEY+".mode");if(MODES[m])mode=m}catch(e){}
+const SIZE=10;
+const pool=()=>B.filter(b=>sel.has(b.p));
+function interleave(a){const out=[];a=a.slice();while(a.length){let i=a.findIndex(x=>!out.length||x.p!=out[out.length-1].p);if(i<0)i=0;out.push(a.splice(i,1)[0])}return out}
+function startSession(){
+ const now=Date.now(),pl=pool();
+ const due=pl.filter(b=>ST(b.id).s>0&&ST(b.id).d<=now).sort((a,c)=>ST(a.id).b-ST(c.id).b||ST(a.id).d-ST(c.id).d);
+ const fresh=sh(pl.filter(b=>ST(b.id).s==0));
+ const later=pl.filter(b=>ST(b.id).s>0&&ST(b.id).d>now).sort((a,c)=>ST(a.id).d-ST(c.id).d);
+ Q=interleave(sh([...due,...fresh,...later].slice(0,SIZE))).map(b=>({id:b.id,r:0}));
+ sc=0;done=0;streak=0;best=0;missed=[];lastF=[];setTab("rev");next()}
+function next(){
+ if(!Q.length)return end();
+ cur=Q.shift();const b=BY[cur.id];
+ const lvl=mode=="smart"?ST(b.id).b-cur.r*2:0;
+ const f=chooseFmt(b,lvl);
+ ({qcm:askQcm,vf:askVf,trou:askTrou,ouvert:askOuvert,schema:askSchema,assoc:askAssoc})[f](b,f);
+ const top=app.getBoundingClientRect().top;if(top<0)app.scrollIntoView({block:"start"});
+ const first=app.querySelector("textarea,input[type=text]");if(first&&matchMedia("(hover:hover)").matches)first.focus({preventScroll:true})}
+function frame(b,f,body){
+ const tot=done+Q.length+1;
+ app.innerHTML=`<div class="meta"><span>Question ${done+1} · encore ${Q.length}</span><span>${streak>=3?`${streak} d'affilée · `:""}Score ${fmt2(sc)}</span></div>
+<div class="prog"><i style="width:${done/tot*100}%"></i></div>
+<div class="card qcard" style="--pc:${PC[b.p]}"><div class="tags"><span class="tag">${FL[f]}</span><span class="ptag">Partie ${b.p} · ${esc(P[b.p])}</span>${cur.r?'<span class="rtag">Deuxième chance</span>':""}</div>${body}<div class="fb" id="fb" aria-live="polite"></div><div id="nx"></div></div>`;
+ t0=Date.now()}
+const optBtns=(opts,ans)=>`<div class="opts">${opts.map((x,i)=>`<button class="opt" type="button" data-ok="${x===ans?1:0}"><span class="k">${i+1}</span><span>${esc(x)}</span></button>`).join("")}</div>`;
+function bindOpts(b,f,ans){
+ const bs=[...app.querySelectorAll(".opts .opt")];
+ bs.forEach(x=>x.addEventListener("click",()=>{if(x.disabled)return;const ok=x.dataset.ok=="1";
+  bs.forEach(o=>{o.disabled=true;if(o.dataset.ok=="1")o.classList.add("ok")});if(!ok)x.classList.add("ko");
+  const fg=app.querySelector(".fig.hide");if(fg)fg.classList.remove("hide");
+  resolve(b,f,ok?1:0,`<b>${ok?pick(GOOD):"Pas tout à fait. Réponse : "+esc(ans)}</b>`)}))}
+function askQcm(b,f){const v=pick(b.qcm);const o=sh([v.a,...sh(v.w).slice(0,mode=="facile"?2:3)]);
+ frame(b,f,`<p class="q">${esc(v.q)}</p>${optBtns(o,v.a)}`);bindOpts(b,f,v.a)}
+function askVf(b,f){const v=pick(b.vf);const a=v.t?"Vrai":"Faux";
+ frame(b,f,`<p class="q">${esc(v.vf)}</p>${optBtns(["Vrai","Faux"],a)}`);bindOpts(b,f,a)}
+function askSchema(b,f){
+ const N=FIGL[b.f],ks=Object.keys(N),L=pick(b.L);let q,o,a;
+ if(ks.length<2||Math.random()<.55){
+  let others=ks.filter(k=>k!=L).map(k=>N[k]);
+  if(others.length<2)others=others.concat(sh(Object.keys(FIGL).filter(k=>k!=b.f).flatMap(k=>Object.values(FIGL[k]))).slice(0,3-others.length));
+  a=N[L];o=sh([a,...sh(others).slice(0,3)]);q=`Sur ce schéma, que représente la lettre <span class="lt">${L}</span> ?`;
+ }else{a=L;o=ks.slice(0,5);q=`Sur ce schéma, quelle lettre correspond à : « ${esc(N[L])} » ?`}
+ frame(b,f,`<figure class="fig hide" aria-label="${esc(FIGT[b.f])}">${FIG[b.f]}</figure><p class="q">${q}</p>${optBtns(o,a)}`);bindOpts(b,f,a)}
+function askTrou(b,f){const v=pick(b.trou);
+ frame(b,f,`<p class="q">${esc(v.trou)}</p><form id="fm" autocomplete="off"><input type="text" id="tx" aria-label="Ta réponse" placeholder="Ta réponse" autocapitalize="off" spellcheck="false"><button class="btn">Valider</button></form>`);
+ $("#fm").addEventListener("submit",e=>{e.preventDefault();const t=$("#tx"),val=t.value.trim();if(!val||t.disabled)return;t.disabled=true;e.target.querySelector("button").remove();
+  const r=checkTrou(v,val);t.classList.add(r.ok?"ok":"ko");
+  resolve(b,f,r.ok?1:0,`<b>${r.ok?pick(GOOD):"Pas tout à fait. Réponse : "+esc(r.ans)}</b>${r.note?`<p>${r.note}</p>`:""}`)})}
+function checkTrou(v,val){
+ const n=norm(val),ans=v.r.find(x=>/[^a-z0-9,.]/.test(x))||v.r[0];
+ for(const r of v.r){const rn=norm(r);
+  if(rn==n)return{ok:true,ans,note:(/[^a-z0-9,.]/i.test(r)&&val.toLowerCase()!==r.toLowerCase()&&base(val)==base(r))?`Attention aux accents : on écrit « ${esc(r)} ».`:""};
+  if(rn.length>=5&&lev(rn,n)<=1)return{ok:true,ans,note:`Attention à l'orthographe : on écrit « ${esc(ans)} ».`}}
+ return{ok:false,ans,note:""}}
+function askOuvert(b,f){const o=pick(b.ouv),q=pick(o.q);
+ frame(b,f,`<p class="q">${esc(q)}</p><form id="fm" autocomplete="off"><textarea id="tx" rows="4" aria-label="Ta réponse" placeholder="Écris ta réponse en une ou deux phrases…"></textarea><button class="btn">Valider</button></form>`);
+ $("#fm").addEventListener("submit",e=>{e.preventDefault();const t=$("#tx"),val=t.value.trim();if(!val||t.disabled)return;t.disabled=true;e.target.querySelector("button").remove();
+  const r=analyse(o,val);resolve(b,f,r.pts,r.html,true)})}
+function askAssoc(b,f){
+ let others=sh(pool().filter(x=>x.id!=b.id&&x.t!=b.t));if(others.length<3)others=others.concat(sh(B.filter(x=>x.id!=b.id&&!others.includes(x))));
+ const items=sh([b,...others.slice(0,3)]),defs=sh(items);
+ frame(b,f,`<p class="q">Associe chaque notion à sa définition</p><p class="hint">Touche une notion, puis la définition qui va avec.</p>
+<div class="assoc"><div class="col cl">${items.map(x=>`<button class="opt at" type="button" data-id="${x.id}">${esc(x.t)}</button>`).join("")}</div><div class="col cr">${defs.map(x=>`<button class="opt ad" type="button" data-id="${x.id}">${esc(x.d)}</button>`).join("")}</div></div>`);
+ let sa=null,sd=null,err=0,errMain=0,left=items.length;
+ const tryPair=()=>{if(!sa||!sd)return;const A=sa,D=sd;sa=sd=null;A.classList.remove("sel");D.classList.remove("sel");
+  if(A.dataset.id==D.dataset.id){A.disabled=D.disabled=true;A.classList.add("ok");D.classList.add("ok");left--;
+   if(!left){const pts=err==0?1:err==1?.5:0;
+    resolve(b,f,pts,`<b>${pts==1?"Sans faute, bravo !":pts>0?"Presque : une seule erreur.":"Plusieurs erreurs, relis bien les définitions."}</b><ul class="pairs">${items.map(x=>`<li><strong>${esc(x.t)}</strong> : ${esc(x.d)}</li>`).join("")}</ul>`)}}
+  else{err++;if(A.dataset.id==b.id||D.dataset.id==b.id)errMain++;A.classList.add("ko");D.classList.add("ko");setTimeout(()=>{A.classList.remove("ko");D.classList.remove("ko")},650)}};
+ app.querySelectorAll(".at").forEach(x=>x.addEventListener("click",()=>{if(x.disabled)return;if(sa)sa.classList.remove("sel");sa=x;x.classList.add("sel");tryPair()}));
+ app.querySelectorAll(".ad").forEach(x=>x.addEventListener("click",()=>{if(x.disabled)return;if(sd)sd.classList.remove("sel");sd=x;x.classList.add("sel");tryPair()}))}
+function resolve(b,f,pts,head,isOpen){
+ const ok=pts>=1,st=ST(b.id);
+ if(st.s>0&&st.lf){const r=S.fr[st.lf]||(S.fr[st.lf]=[0,0]);r[0]+=ok?1:0;r[1]++} // la forme précédente a-t-elle permis de retenir ?
+ const fs=S.fs[f]||(S.fs[f]=[0,0]);fs[0]+=pts;fs[1]++;
+ st.s++;st.lf=f;
+ if(ok){st.k++;st.b=cur.r?Math.max(Math.min(st.b,1),1):Math.min(5,st.b+1)}else st.b=pts>0?Math.max(0,st.b-1):0;
+ st.d=Date.now()+IV[st.b];save();
+ sc+=pts;done++;lastF.push(f);
+ if(ok){streak++;best=Math.max(best,streak)}else streak=0;
+ let again=false;
+ if(!ok){if(!missed.includes(b.id))missed.push(b.id);if(cur.r<2){Q.splice(Math.min(2,Q.length),0,{id:b.id,r:cur.r+1});again=true}}
+ const fb=$("#fb");fb.className="fb "+(ok?"ok":pts>0?"mid":"ko");
+ const showFig=figOK(b.f)&&f!="schema"&&(!ok||Math.random()<.35);
+ fb.innerHTML=head+(isOpen?"":`<p>${esc(b.e)}</p>`)
+  +(b.m?`<p class="memo"><strong>Astuce pour retenir :</strong> ${esc(b.m)}</p>`:"")
+  +(showFig?`<figure class="fig small">${FIG[b.f]}</figure>`:"")
+  +(again?`<p class="again">Cette notion reviendra dans quelques questions, sous une autre forme.</p>`:"")
+  +(ok&&(streak==5||streak==10||streak==15)?`<p class="again">${streak} bonnes réponses d'affilée, continue comme ça !</p>`:"");
+ $("#nx").innerHTML=`<button class="btn" id="nextq" type="button">${Q.length?"Question suivante":"Voir mon bilan"}</button>`;
+ const g=$("#nextq");g.addEventListener("click",next);if(matchMedia("(hover:hover)").matches)g.focus({preventScroll:true})}
+function bestFormat(){
+ const tot=Object.values(S.fs).reduce((a,x)=>a+(Array.isArray(x)?x[1]:0),0);if(tot<8)return null;
+ let bf=null,bv=-1;for(const f in FL){const x=S.fs[f];if(!Array.isArray(x)||x[1]<2)continue;const v=rate(x)+rate(S.fr[f]);if(v>bv){bv=v;bf=f}}return bf}
+function end(){
+ S.n=(S.n||0)+1;save();
+ const pct=done?sc/done*100:0,bf=bestFormat(),mast=B.filter(b=>ST(b.id).b>=3).length;
+ const msg=pct>=90?"Excellent, tu maîtrises très bien ces notions !":pct>=70?"Très bien, encore un petit effort.":pct>=50?"C'est en bonne voie, refais une série.":"Relis le mémo, puis retente une série : c'est en se trompant qu'on retient.";
+ app.innerHTML=`<div class="card endc"><span class="tag">Bilan de la série</span><div class="score">${fmt2(sc)} / ${done}</div><p class="q">${msg}</p>
+<div class="stats"><div><strong>${best}</strong><span>meilleure série d'affilée</span></div><div><strong>${mast} / ${B.length}</strong><span>notions bien ancrées</span></div></div>
+<p class="prof">${bf?`Tu retiens le mieux avec <strong>${FLONG[bf]}</strong> : le parcours intelligent t'en proposera davantage.`:"Encore une ou deux séries, et le quiz saura quelle forme de question t'aide le plus à retenir."}</p>
+${missed.length?`<h3>À revoir</h3><div class="miss">${missed.map(id=>{const b=BY[id];return`<div class="mi" style="--pc:${PC[b.p]}"><strong>${esc(b.t)}</strong><p>${esc(b.e)}</p>${b.m?`<p class="memo">${esc(b.m)}</p>`:""}</div>`}).join("")}</div>`:""}
+<div class="row"><button class="btn" id="again" type="button">Série suivante</button><button class="btn alt" id="tomemo" type="button">Revoir le mémo</button><button class="btn alt" id="tohome" type="button">Accueil</button></div></div>`;
+ $("#again").addEventListener("click",startSession);$("#tomemo").addEventListener("click",memo);$("#tohome").addEventListener("click",home);
+ window.scrollTo({top:0})}
+
+// --- Accueil & mémo ---
+function chips(){
+ return `<div class="bar" id="modes" role="group" aria-label="Niveau">${Object.keys(MODES).map(m=>`<button class="chip" type="button" data-m="${m}" aria-pressed="${m==mode}">${MODES[m].n}</button>`).join("")}</div><p class="mdesc">${MODES[mode].d}</p>
+<h3>Parties du chapitre</h3><div class="bar" id="parts" role="group" aria-label="Parties"><button class="chip" type="button" data-p="0" aria-pressed="${sel.size==4}">Tout le chapitre</button>${Object.keys(P).map(k=>`<button class="chip pc" type="button" style="--pc:${PC[k]}" data-p="${k}" aria-pressed="${sel.size<4&&sel.has(+k)}">${k}. ${esc(P[k])}</button>`).join("")}</div>`}
+function home(){
+ setTab("rev");const now=Date.now(),seen=B.filter(b=>ST(b.id).s>0),dueN=seen.filter(b=>ST(b.id).d<=now&&ST(b.id).b<5).length,mast=B.filter(b=>ST(b.id).b>=3).length;
+ const status=!seen.length?`${B.length} notions à découvrir. Une série dure environ 5 minutes. Les questions changent à chaque fois.`:dueN?`${dueN} notion${dueN>1?"s":""} à revoir maintenant : c'est le meilleur moment pour les ancrer.`:"Tout est à jour. Une nouvelle série consolide ce que tu sais déjà.";
+ app.innerHTML=`<div class="card hero"><h2>${seen.length?"On continue ?":"Prêt à réviser ?"}</h2><p>${status}</p><button class="btn big" id="go" type="button">${seen.length?"Lancer une série":"Commencer"}</button></div>
+<h3>Niveau</h3>${chips()}
+<h3>Ta progression · ${mast} / ${B.length} notions bien ancrées</h3>
+<div class="map">${Object.keys(P).map(k=>`<div class="mrow"><span class="mp" style="--pc:${PC[k]}">Partie ${k}</span><div class="tiles">${B.filter(b=>b.p==k).map(b=>{const lv=ST(b.id).b/5;return`<span class="tile" style="--pc:${PC[k]};background:linear-gradient(90deg,${PF[k]} ${lv*100}%,transparent ${lv*100}%)">${esc(b.t)}</span>`}).join("")}</div></div>`).join("")}</div>
+<p class="legend">Plus une case est remplie, mieux la notion est ancrée dans ta mémoire. Une notion bien sue revient de plus en plus rarement, une notion ratée revient vite.</p>
+<details class="reset"><summary>Remettre ma progression à zéro</summary><p>Utile si quelqu'un d'autre veut utiliser le quiz sur cet appareil.</p><button class="btn alt" id="rz" type="button">Oui, tout effacer</button></details>`;
+ bindChips();$("#go").addEventListener("click",startSession);
+ $("#rz").addEventListener("click",()=>{S={it:{},fs:{},fr:{},n:0};save();home()})}
+function bindChips(){
+ $("#modes").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;mode=c.dataset.m;try{localStorage.setItem(KEY+".mode",mode)}catch(x){}refreshChips()});
+ $("#parts").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;const p=+c.dataset.p;
+  if(p==0||(sel.size==1&&sel.has(p)))sel=new Set([1,2,3,4]);else{if(sel.size==4)sel=new Set();sel.has(p)?sel.delete(p):sel.add(p);if(!sel.size)sel=new Set([1,2,3,4])}refreshChips()})}
+function refreshChips(){document.querySelectorAll("#modes .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.m==mode));const d=$(".mdesc");if(d)d.textContent=MODES[mode].d;
+ document.querySelectorAll("#parts .chip").forEach(c=>{const p=+c.dataset.p;c.setAttribute("aria-pressed",p==0?sel.size==4:(sel.size<4&&sel.has(p)))})}
+function memo(){
+ setTab("memo");const shown=new Set();
+ app.innerHTML=`<p class="lead">Lis une partie, puis teste-toi tout de suite : c'est en essayant de se souvenir qu'on retient le mieux.</p>`+Object.keys(P).map(k=>`<section class="msec" style="--pc:${PC[k]}"><h2>Partie ${k} · ${esc(P[k])}</h2>
+${B.filter(b=>b.p==k).map(b=>{let fg="";if(figOK(b.f)&&!shown.has(b.f)){shown.add(b.f);fg=`<figure class="fig"><figcaption>${esc(FIGT[b.f])}</figcaption>${FIG[b.f]}</figure>`}
+ return fg+`<div class="mn"><strong>${esc(b.t)}</strong><p>${esc(b.e)}</p>${b.m?`<p class="memo">${esc(b.m)}</p>`:""}</div>`}).join("")}
+<button class="btn" type="button" data-train="${k}">M'entraîner sur la partie ${k}</button></section>`).join("");
+ app.querySelectorAll("[data-train]").forEach(x=>x.addEventListener("click",()=>{sel=new Set([+x.dataset.train]);startSession()}));
+ window.scrollTo({top:0})}
+function setTab(t){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.t==t?"page":"false"))}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>b.dataset.t=="memo"?memo():home()));
+document.addEventListener("keydown",e=>{
+ const tg=e.target&&e.target.tagName;const typing=(tg=="INPUT"||tg=="TEXTAREA")&&!e.target.disabled;
+ if(e.key=="Enter"&&!typing){const g=$("#nextq");if(g&&e.target!==g){e.preventDefault();g.click()}return}
+ if(!typing&&/^[1-9]$/.test(e.key)){const o=[...app.querySelectorAll(".opts .opt")];const x=o[+e.key-1];if(x&&!x.disabled)x.click()}});
+load();home();
+
+}
+</script>
+</body>
+</html>
