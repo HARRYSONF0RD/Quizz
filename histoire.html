@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3dfb7">
+<title>Révise : l'Europe 1814-1848</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: encourageant, clair, comme un bon prof particulier
+   IDEA: la fiche de cours surlignée qui devient un jeu : chaque partie garde sa couleur de surligneur
+   PICTURE: soleil en tête, schémas du chapitre dans les questions et le mémo
+   COLOUR and TYPE: jaune soleil dominant, couleurs des 4 parties (turquoise, vert-jaune, orange, vert), Fredoka + Nunito
+   LAYOUT: une colonne centrée de 760px, onglets Réviser / Mémo, cartes de question */
+:root{--bg:#fff7dc;--sun:#f3dfb7;--ink:#1d1b2e;--card:#fff;--mute:#5d5a72;--line:#eadfb8;--acc:#d9480f;--ok:#2b8a3e;--ko:#c92a2a;--okbg:#e6f6ea;--kobg:#fdecec;--midbg:#fff1cc;--sky:#1f4e8c;--memo:#fff8e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16152b;--sun:#3a2f12;--ink:#f5f1e3;--card:#22213d;--mute:#b9b5cf;--line:#3a3860;--acc:#ff9f43;--ok:#69db7c;--ko:#ff8787;--okbg:#1d3a26;--kobg:#3f1f25;--midbg:#3a3016;--sky:#8fb8ff;--memo:#2b2a22}}
+:root[data-theme=dark]{--bg:#16152b;--sun:#3a2f12;--ink:#f5f1e3;--card:#22213d;--mute:#b9b5cf;--line:#3a3860;--acc:#ff9f43;--ok:#69db7c;--ko:#ff8787;--okbg:#1d3a26;--kobg:#3f1f25;--midbg:#3a3016;--sky:#8fb8ff;--memo:#2b2a22}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+header{background:var(--sun);padding:16px max(5vw,14px) 0}
+.hd{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.hd svg{width:60px;height:60px;flex:none}
+.sunrays{transform-origin:50px 50px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sunrays{animation:none}}
+h1{font:600 clamp(22px,4.6vw,34px)/1.08 Fredoka,system-ui,sans-serif;margin:0;text-wrap:balance}
+.sub{margin:2px 0 0;font-size:14px;opacity:.85}
+.tabs{max-width:760px;margin:12px auto 0;display:flex;gap:6px}
+.tabs button{border:0;background:transparent;color:var(--ink);font:600 16px Fredoka,system-ui,sans-serif;padding:10px clamp(10px,3vw,18px);border-radius:14px 14px 0 0;min-height:46px;cursor:pointer}
+.tabs button[aria-current=page]{background:var(--bg)}
+main{max-width:760px;margin:0 auto;padding:20px max(4vw,14px) 64px}
+h2{font:600 clamp(22px,4vw,28px)/1.15 Fredoka,system-ui,sans-serif;margin:0 0 8px}
+h3{font:600 19px/1.2 Fredoka,system-ui,sans-serif;margin:26px 0 10px}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 15px;font:700 15px Nunito,system-ui,sans-serif;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+.chip.pc[aria-pressed=true]{border-color:var(--pc);background:var(--pc)}
+.mdesc{color:var(--mute);font-size:15px;margin:8px 0 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(16px,4vw,28px);box-shadow:0 5px 0 var(--line)}
+.qcard{border-left:8px solid var(--pc)}
+.hero{text-align:left}.hero p{margin:0 0 6px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px 10px;margin-bottom:10px;align-items:center}
+.tag{font-size:13px;font-weight:800;color:var(--sky)}
+.ptag{font-size:13px;font-weight:800;color:var(--pc)}
+.rtag{font-size:13px;font-weight:800;background:var(--midbg);padding:2px 8px;border-radius:99px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:15px;font-weight:700}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 16px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.q{font:500 clamp(19px,3.4vw,24px)/1.3 Fredoka,system-ui,sans-serif;margin:0 0 16px}
+.hint{color:var(--mute);font-size:15px;margin:-8px 0 12px}
+.lt{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:.85em;vertical-align:.08em}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:11px 14px;font:700 17px/1.35 Nunito,system-ui,sans-serif;min-height:52px;cursor:pointer;width:100%;transition:border-color .15s,background .15s}
+.opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--line);font-size:14px}
+@media (hover:hover){.opt:hover:not(:disabled){border-color:var(--acc)}}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ko{border-color:var(--ko);background:var(--kobg)}
+.opt.sel{border-color:var(--sky);box-shadow:0 0 0 3px var(--sky) inset}
+.opt:disabled{cursor:default}.opt:disabled:not(.ok):not(.ko){opacity:.6}
+.assoc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
+.col{display:grid;gap:10px;align-content:start}
+.ad{font-weight:600;font-size:15px}
+@media (max-width:560px){.assoc{grid-template-columns:minmax(0,1fr)}.cl{display:flex;flex-wrap:wrap;gap:8px}.cl .opt{width:auto;min-height:46px;padding:8px 12px}}
+input[type=text],textarea{width:100%;font:600 17px/1.5 Nunito,system-ui,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:transparent;color:var(--ink)}
+textarea{font-weight:400;resize:vertical}
+input.ok{border-color:var(--ok)}input.ko{border-color:var(--ko)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn{border:0;background:var(--acc);color:#fff;font:600 18px Fredoka,system-ui,sans-serif;border-radius:14px;padding:12px 22px;min-height:52px;cursor:pointer;margin-top:14px}
+.btn.big{font-size:21px;padding:14px 30px}
+.btn.alt{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:0 10px;justify-content:center}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:16px;display:none}
+.fb.ok{display:block;background:var(--okbg)}.fb.ko{display:block;background:var(--kobg)}.fb.mid{display:block;background:var(--midbg)}
+.fb>b{display:block;font-size:18px;margin-bottom:4px}
+.fb p{margin:8px 0 2px}.fb ul{margin:2px 0;padding-left:20px}
+.fb .model{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.memo{background:var(--memo);border-radius:10px;padding:8px 12px;font-size:15px}
+.again{font-weight:700;color:var(--sky)}
+.pairs{padding-left:18px}
+.fig{margin:0 0 14px;border-radius:16px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto;max-width:600px;margin:0 auto}
+.fig.small svg{max-width:440px}
+.fig.hide .nm{display:none}
+figcaption{font:600 16px Fredoka,system-ui,sans-serif;margin-bottom:6px}
+.score{font:600 clamp(48px,12vw,76px)/1 Fredoka,system-ui,sans-serif;color:var(--acc);margin:8px 0}
+.endc{text-align:center}.endc h3,.miss{text-align:left}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.stats div{background:var(--bg);border-radius:14px;padding:10px}.stats strong{display:block;font:600 26px Fredoka,system-ui,sans-serif}.stats span{font-size:14px;color:var(--mute)}
+.prof{background:var(--memo);border-radius:12px;padding:10px 14px}
+.miss{display:grid;gap:10px}
+.mi,.mn{border-left:5px solid var(--pc,var(--acc));padding:6px 12px;background:var(--bg);border-radius:8px}
+.mi p,.mn p{margin:4px 0}
+.map{display:grid;gap:12px}
+.mrow{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:start}
+.mp{font:600 15px Fredoka,system-ui,sans-serif;color:var(--pc);padding-top:4px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:2px solid var(--pc);border-radius:10px;padding:3px 9px;font-size:13px;font-weight:700}
+@media (max-width:520px){.mrow{grid-template-columns:minmax(0,1fr)}}
+.legend{color:var(--mute);font-size:14px}
+.reset{margin-top:28px;color:var(--mute);font-size:15px}.reset summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.lead{color:var(--mute)}
+.msec{border-top:6px solid var(--pc);padding-top:14px;margin-bottom:34px}
+.msec h2{color:var(--pc)}
+.mn{margin:10px 0;background:var(--card)}
+.mn strong{font-size:18px}
+.soirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.soir{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px;text-align:left;cursor:pointer;font:15px/1.35 Nunito,system-ui,sans-serif;min-height:44px}
+.soir strong{display:block;font:600 18px Fredoka,system-ui,sans-serif;color:var(--acc)}
+@media (hover:hover){.soir:hover{border-color:var(--acc)}}
+@media (max-width:520px){.soirs{grid-template-columns:minmax(0,1fr)}}
+.lessons{display:grid;gap:12px}
+.lesson{display:grid;gap:4px;text-align:left;border:2px solid var(--line);border-left:8px solid var(--pc);background:var(--card);color:var(--ink);border-radius:16px;padding:14px 16px;cursor:pointer;font:15px/1.4 Nunito,system-ui,sans-serif;min-height:44px}
+.lesson strong{font:600 19px/1.25 Fredoka,system-ui,sans-serif}.lesson .ln{color:var(--pc);font-weight:800;font-size:13px}.lesson span:last-child{color:var(--mute)}
+@media (hover:hover){.lesson:hover{border-color:var(--pc)}}
+.lcard h2{margin:6px 0 12px}.ltxt p{margin:0 0 12px}.ltxt b{background:linear-gradient(transparent 55%,rgba(255,196,0,.45) 55%)}
+.dv,.ck{background:var(--bg);border-radius:14px;padding:12px 14px;margin:14px 0 0}.dvq{margin:0 0 6px}.dv .btn{margin-top:4px}
+.dva{font-weight:700;margin:8px 0 0}.dva li{margin-bottom:6px}
+.lnk{border:0;background:none;color:var(--sky);font:700 15px Nunito,system-ui,sans-serif;cursor:pointer;padding:6px 0;min-height:36px;text-decoration:underline}
+.lnav{justify-content:space-between;margin-top:6px}
+.phead{display:grid;gap:10px;margin-bottom:8px}.phead strong{display:block;font:600 20px Fredoka,system-ui,sans-serif}.phead span{color:var(--mute);font-size:15px}.phead .prog{margin:0}
+.path{display:grid;justify-items:center;gap:6px;padding:10px 0 30px}
+.soirsep{width:100%;display:flex;align-items:center;gap:10px;margin:18px 0 6px;color:var(--mute);font:600 16px Fredoka,system-ui,sans-serif}.soirsep::before,.soirsep::after{content:"";flex:1;height:2px;background:var(--line)}
+.pn{display:grid;justify-items:center;gap:4px;transform:translateX(var(--x));width:180px;text-align:center}
+@media (max-width:380px){.pn{transform:translateX(calc(var(--x)*.7))}}
+.pb{width:72px;height:72px;border-radius:50%;border:0;cursor:pointer;font:600 26px Fredoka,system-ui,sans-serif;color:#fff;background:var(--pc);box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .1s}
+.pb:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.k-rev .pb{border-radius:22px}.k-boss .pb{width:88px;height:88px;font-size:36px}
+.pn.lock .pb{background:var(--line);color:var(--mute);box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.pn.lock .pb::after{content:"";display:block;width:18px;height:14px;margin:6px auto 0;border-radius:3px;background:var(--mute);box-shadow:0 -9px 0 -3px var(--line),0 -10px 0 -1px var(--mute)}
+.pn.due .pb{opacity:.55}
+.pn.cur .pb{outline:5px solid var(--pc);outline-offset:5px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{outline-offset:9px}}
+@media (prefers-reduced-motion:reduce){.pn.cur .pb{animation:none}}
+.pn.cur{gap:14px}.pn.cur .pl{margin-top:4px}
+.pl{font-weight:800;font-size:14px;line-height:1.25}.pl em{display:block;font-style:normal;color:var(--acc);font-size:13px}.pl em.go{color:var(--pc)}
+.sheet h2{margin:6px 0 8px}.sheet .tiles{margin:12px 0}
+.win .score{color:var(--ok)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+<div class="hd">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="10" width="6" height="84" rx="3" fill="#5c3d1e"/><g class="sunrays" style="transform-origin:24px 30px;animation:none"><path d="M24 14h22c8 4 14 4 22 0v36c-8 4-14 4-22 0H24z" fill="#fff"/><path d="M24 14h22v36H24z" fill="#1f4e9c"/><path d="M68 14c-2 1-1 0 0 0v36c0 0 0 0 0 0-8 4-14 4-22 0V14c8 4 14 4 22 0z" fill="#fff"/><path d="M68 14c4-2 8-3 12-3v36c-4 0-8 1-12 3z" fill="#d6262e"/></g></svg>
+<div><h1>L'Europe, entre Restauration et Révolution</h1><p class="sub">Histoire · chapitre H2 · 1814-1848</p></div>
+</div>
+<nav class="tabs" aria-label="Sections"><button type="button" data-t="path" aria-current="page">Parcours</button><button type="button" data-t="cours">Cours</button><button type="button" data-t="rev">Quiz</button><button type="button" data-t="memo">Mémo</button></nav>
+</header>
+<main id="app"><noscript>Active JavaScript pour utiliser le quiz.</noscript></main>
+<footer>Ta progression reste sur cet appareil, rien n'est envoyé sur internet.</footer>
+<script>
+{
+const FIG={frise1:`<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Frise chronologique"><rect width="360" height="220" rx="16" fill="#f7f1e3"/><line x1="16" y1="120" x2="342" y2="120" stroke="#1d1b2e" stroke-width="3"/><path d="M342 113l10 7-10 7z" fill="#1d1b2e"/><circle cx="38.6" cy="120" r="5" fill="#2f6fb3" stroke="#1d1b2e" stroke-width="1.5"/><line x1="38.6" y1="114" x2="38.6" y2="83" stroke="#2f6fb3" stroke-width="2"/><g class="lt"><circle cx="38.6" cy="72" r="11" fill="#1d1b2e"/><text x="38.6" y="76.5" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,system-ui,sans-serif">A</text></g><text class="nm" x="54.6" y="70" font-size="11.5" font-weight="800" text-anchor="start" fill="#1d1b2e" font-family="Nunito,system-ui,sans-serif">1814 : Charte<tspan x="54.6" dy="14" font-weight="600">Louis XVIII roi</tspan></text><circle cx="121.8" cy="120" r="5" fill="#2f6fb3" stroke="#1d1b2e" stroke-width="1.5"/><line x1="121.8" y1="126" x2="121.8" y2="155" stroke="#2f6fb3" stroke-width="2"/><g class="lt"><circle cx="121.8" cy="166" r="11" fill="#1d1b2e"/><text x="121.8" y="170.5" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,system-ui,sans-serif">B</text></g><text class="nm" x="105.8" y="164" font-size="11.5" font-weight="800" text-anchor="end" fill="#1d1b2e" font-family="Nunito,system-ui,sans-serif">1824 : Charles X<tspan x="105.8" dy="14" font-weight="600">roi</tspan></text><circle cx="171.7" cy="120" r="5" fill="#2f6fb3" stroke="#1d1b2e" stroke-width="1.5"/><line x1="171.7" y1="114" x2="171.7" y2="83" stroke="#2f6fb3" stroke-width="2"/><g class="lt"><circle cx="171.7" cy="72" r="11" fill="#1d1b2e"/><text x="171.7" y="76.5" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,system-ui,sans-serif">C</text></g><text class="nm" x="187.7" y="70" font-size="11.5" font-weight="800" text-anchor="start" fill="#1d1b2e" font-family="Nunito,system-ui,sans-serif">1830 : Trois Glorieuses<tspan x="187.7" dy="14" font-weight="600">Louis-Philippe roi</tspan></text><circle cx="321.4" cy="120" r="5" fill="#2f6fb3" stroke="#1d1b2e" stroke-width="1.5"/><line x1="321.4" y1="126" x2="321.4" y2="155" stroke="#2f6fb3" stroke-width="2"/><g class="lt"><circle cx="321.4" cy="166" r="11" fill="#1d1b2e"/><text x="321.4" y="170.5" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,system-ui,sans-serif">D</text></g><text class="nm" x="305.4" y="164" font-size="11.5" font-weight="800" text-anchor="end" fill="#1d1b2e" font-family="Nunito,system-ui,sans-serif">1848 : révolution<tspan x="305.4" dy="14" font-weight="600">IIe République</tspan></text><line x1="46.9" y1="116" x2="46.9" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="46.9" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1815</text><line x1="88.5" y1="116" x2="88.5" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="88.5" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1820</text><line x1="130.1" y1="116" x2="130.1" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="130.1" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1825</text><line x1="171.7" y1="116" x2="171.7" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="171.7" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1830</text><line x1="213.3" y1="116" x2="213.3" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="213.3" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1835</text><line x1="254.8" y1="116" x2="254.8" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="254.8" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1840</text><line x1="296.4" y1="116" x2="296.4" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="296.4" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1845</text><line x1="338.0" y1="116" x2="338.0" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="338.0" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1850</text></svg>`,frise2:`<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Frise chronologique"><rect width="360" height="220" rx="16" fill="#f7f1e3"/><line x1="16" y1="120" x2="342" y2="120" stroke="#1d1b2e" stroke-width="3"/><path d="M342 113l10 7-10 7z" fill="#1d1b2e"/><rect x="38.6" y="114" width="8.3" height="12" rx="4" fill="#c0392b" opacity=".55"/><circle cx="42.8" cy="120" r="5" fill="#c0392b" stroke="#1d1b2e" stroke-width="1.5"/><line x1="42.8" y1="114" x2="42.8" y2="83" stroke="#c0392b" stroke-width="2"/><g class="lt"><circle cx="42.8" cy="72" r="11" fill="#1d1b2e"/><text x="42.8" y="76.5" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,system-ui,sans-serif">A</text></g><text class="nm" x="58.8" y="70" font-size="11.5" font-weight="800" text-anchor="start" fill="#1d1b2e" font-family="Nunito,system-ui,sans-serif">1814-1815 :<tspan x="58.8" dy="14" font-weight="600">Vienne</tspan></text><circle cx="105.2" cy="120" r="5" fill="#c0392b" stroke="#1d1b2e" stroke-width="1.5"/><line x1="105.2" y1="126" x2="105.2" y2="155" stroke="#c0392b" stroke-width="2"/><g class="lt"><circle cx="105.2" cy="166" r="11" fill="#1d1b2e"/><text x="105.2" y="170.5" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,system-ui,sans-serif">B</text></g><text class="nm" x="89.2" y="164" font-size="11.5" font-weight="800" text-anchor="end" fill="#1d1b2e" font-family="Nunito,system-ui,sans-serif">1822 : Chios<tspan x="89.2" dy="14" font-weight="600">massacre</tspan></text><circle cx="171.7" cy="120" r="5" fill="#c0392b" stroke="#1d1b2e" stroke-width="1.5"/><line x1="171.7" y1="114" x2="171.7" y2="41" stroke="#c0392b" stroke-width="2"/><g class="lt"><circle cx="171.7" cy="30" r="11" fill="#1d1b2e"/><text x="171.7" y="34.5" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,system-ui,sans-serif">C</text></g><text class="nm" x="187.7" y="28" font-size="11.5" font-weight="800" text-anchor="start" fill="#1d1b2e" font-family="Nunito,system-ui,sans-serif">1830 : indépendances<tspan x="187.7" dy="14" font-weight="600">Grèce et Belgique</tspan></text><rect x="175.8" y="114" width="4.2" height="12" rx="4" fill="#c0392b" opacity=".55"/><circle cx="177.9" cy="120" r="5" fill="#c0392b" stroke="#1d1b2e" stroke-width="1.5"/><line x1="177.9" y1="126" x2="177.9" y2="185" stroke="#c0392b" stroke-width="2"/><g class="lt"><circle cx="177.9" cy="196" r="11" fill="#1d1b2e"/><text x="177.9" y="200.5" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,system-ui,sans-serif">D</text></g><text class="nm" x="193.9" y="194" font-size="11.5" font-weight="800" text-anchor="start" fill="#1d1b2e" font-family="Nunito,system-ui,sans-serif">1830-1831 : Pologne<tspan x="193.9" dy="14" font-weight="600">écrasée par la Russie</tspan></text><rect x="321.4" y="114" width="8.3" height="12" rx="4" fill="#c0392b" opacity=".55"/><circle cx="325.5" cy="120" r="5" fill="#c0392b" stroke="#1d1b2e" stroke-width="1.5"/><line x1="325.5" y1="114" x2="325.5" y2="83" stroke="#c0392b" stroke-width="2"/><g class="lt"><circle cx="325.5" cy="72" r="11" fill="#1d1b2e"/><text x="325.5" y="76.5" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,system-ui,sans-serif">E</text></g><text class="nm" x="309.5" y="70" font-size="11.5" font-weight="800" text-anchor="end" fill="#1d1b2e" font-family="Nunito,system-ui,sans-serif">1848-1849 :<tspan x="309.5" dy="14" font-weight="600">printemps des peuples</tspan></text><line x1="46.9" y1="116" x2="46.9" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="46.9" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1815</text><line x1="88.5" y1="116" x2="88.5" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="88.5" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1820</text><line x1="130.1" y1="116" x2="130.1" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="130.1" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1825</text><line x1="171.7" y1="116" x2="171.7" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="171.7" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1830</text><line x1="213.3" y1="116" x2="213.3" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="213.3" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1835</text><line x1="254.8" y1="116" x2="254.8" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="254.8" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1840</text><line x1="296.4" y1="116" x2="296.4" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="296.4" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1845</text><line x1="338.0" y1="116" x2="338.0" y2="124" stroke="#1d1b2e" stroke-width="2"/><text x="338.0" y="138" font-size="10" text-anchor="middle" fill="#5d5a72" stroke="#f7f1e3" stroke-width="4" paint-order="stroke" font-family="Nunito,system-ui,sans-serif">1850</text></svg>`};
+const P={1:"1814-1815 : un nouvel ordre européen",2:"La montée des idées libérales et nationales",3:"Le printemps des peuples (1848-1849)",4:"Notions et méthode"};
+// Notions : id, terme t, définition d, explication e, astuce m, frise f + lettre L, variantes v (qcm / vf / trou)
+const B=[
+{p:1,id:"vienne",t:"Congrès de Vienne",d:"Réunion des vainqueurs de Napoléon qui réorganise l'Europe (1814-1815)",f:"frise2",L:["A"],
+e:"Le congrès de Vienne (1814-1815) réunit les vainqueurs de Napoléon (Autriche, Prusse, Russie, Royaume-Uni) pour réorganiser l'Europe. Il restaure les monarchies et redessine les frontières selon les intérêts des souverains, sans tenir compte des peuples.",
+m:"Vienne est la capitale de l'Autriche, le pays de Metternich, qui organise le congrès. Et 1815, c'est aussi l'année de Waterloo.",v:[
+{q:"Quand se tient le congrès de Vienne ?",a:"1814-1815",w:["1789-1791","1830","1848"]},
+{q:"Qui se réunit au congrès de Vienne ?",a:"Les vainqueurs de Napoléon",w:["Les révolutionnaires libéraux","Les représentants des peuples","Les alliés de Napoléon"]},
+{q:"Que fait le congrès de Vienne ?",a:"Il restaure les monarchies et redessine les frontières",w:["Il proclame la République en Europe","Il rend la Pologne indépendante","Il unifie l'Italie"]},
+{vf:"Le congrès de Vienne tient compte de la volonté des peuples.",t:0},
+{vf:"Le congrès de Vienne restaure les monarchies en Europe.",t:1},
+{trou:"Le congrès de ___ réorganise l'Europe en 1815.",r:["Vienne"]},
+{trou:"Le congrès de Vienne se termine en ___.",r:["1815"]}]},
+{p:1,id:"metternich",t:"Metternich",d:"Chancelier autrichien, organisateur du congrès de Vienne, symbole de l'ordre conservateur",
+e:"Metternich, chancelier de l'Empire d'Autriche, organise le congrès de Vienne. Il incarne l'ordre conservateur et combat les idées libérales et nationales, jusqu'à sa chute pendant la révolution de mars 1848 à Vienne.",
+m:"Metternich veut que rien ne change en Europe… jusqu'à ce que la révolution de 1848 le chasse de Vienne.",v:[
+{q:"Qui est Metternich ?",a:"Le chancelier autrichien qui organise le congrès de Vienne",w:["Le roi des Français en 1830","Un révolutionnaire italien","Le roi de France en 1814"]},
+{q:"Quand Metternich est-il chassé du pouvoir ?",a:"En 1848",w:["En 1815","En 1830","En 1822"]},
+{vf:"Metternich défend les idées libérales.",t:0},
+{vf:"Metternich est le symbole de l'ordre conservateur en Europe.",t:1},
+{trou:"Le chancelier autrichien qui organise le congrès de Vienne s'appelle ___.",r:["Metternich"]}]},
+{p:1,id:"principes",t:"Légitimité et équilibre",d:"Les deux principes du congrès de Vienne",
+e:"Le congrès de Vienne repose sur deux principes : la légitimité (rendre leur trône aux dynasties chassées par la Révolution et Napoléon) et l'équilibre entre les grandes puissances, pour qu'aucune ne domine l'Europe.",
+m:"Deux mots à retenir pour Vienne : « légitimité » (les rois reviennent) et « équilibre » (aucune puissance ne domine).",v:[
+{q:"Sur quels principes repose le congrès de Vienne ?",a:"La légitimité des souverains et l'équilibre des puissances",w:["La souveraineté du peuple et le suffrage universel","Le droit des peuples à disposer d'eux-mêmes","L'égalité et la fraternité"]},
+{vf:"Au congrès de Vienne, les frontières sont tracées selon les intérêts des souverains.",t:1},
+{trou:"Le principe qui rend leur trône aux anciennes dynasties est la ___.",r:["légitimité"]}]},
+{p:1,id:"oublies",t:"Peuples ignorés en 1815",d:"Polonais, Italiens, Allemands et Belges restent divisés ou dominés",
+e:"En 1815, les aspirations des peuples sont ignorées : la Pologne est partagée et dominée surtout par la Russie, l'Italie reste morcelée et en partie dominée par l'Autriche, les Allemands sont divisés en 39 États (Confédération germanique) et la Belgique est rattachée aux Pays-Bas.",
+m:"Les 4 grands oubliés de Vienne : Polonais, Italiens, Allemands et Belges. Ce sont eux qui se révolteront ensuite.",v:[
+{q:"Quel peuple est dominé par la Russie après 1815 ?",a:"Les Polonais",w:["Les Belges","Les Grecs","Les Espagnols"]},
+{q:"À quel pays la Belgique est-elle rattachée en 1815 ?",a:"Aux Pays-Bas",w:["À la France","À l'Autriche","À la Prusse"]},
+{q:"Comment est l'Italie après le congrès de Vienne ?",a:"Morcelée et en partie dominée par l'Autriche",w:["Unifiée en un royaume","Une république indépendante","Rattachée à la France"]},
+{vf:"Après 1815, les Allemands sont unis dans un seul État.",t:0},
+{trou:"En 1815, la Belgique est rattachée aux ___.",r:["Pays-Bas"]}]},
+{p:1,id:"concert",t:"Concert européen",d:"Entente des grandes puissances pour maintenir la paix et l'ordre",
+e:"Le concert européen est l'entente des grandes puissances (Autriche, Prusse, Russie, Royaume-Uni, puis France) qui se concertent régulièrement pour maintenir la paix et l'ordre établi en 1815, quitte à intervenir contre les révolutions.",
+m:"Comme dans un concert, les grandes puissances jouent ensemble la même partition : que rien ne bouge en Europe.",v:[
+{q:"Qu'est-ce que le concert européen ?",a:"L'entente des grandes puissances pour maintenir l'ordre et la paix",w:["Un festival de musique à Vienne","Une alliance des peuples contre les rois","Le parlement de l'Europe"]},
+{vf:"Le concert européen peut intervenir pour écraser des révolutions.",t:1},
+{trou:"L'entente des grandes puissances pour maintenir l'ordre s'appelle le concert ___.",r:["européen"]}]},
+{p:1,id:"louis18",t:"Louis XVIII",d:"Roi de France de 1814 à 1824, frère de Louis XVI, qui octroie la Charte",f:"frise1",L:["A"],
+e:"Louis XVIII, frère de Louis XVI, devient roi en 1814 : c'est la Restauration des Bourbons. Il octroie la Charte constitutionnelle et règne jusqu'à sa mort en 1824 (avec l'interruption des Cent-Jours de Napoléon en 1815).",
+m:"Pourquoi XVIII juste après XVI ? Le fils de Louis XVI (Louis XVII) est mort enfant sans avoir régné.",v:[
+{q:"Qui devient roi de France en 1814 ?",a:"Louis XVIII",w:["Charles X","Louis-Philippe","Louis XVI"]},
+{q:"Louis XVIII règne de…",a:"1814 à 1824",w:["1824 à 1830","1830 à 1848","1815 à 1848"]},
+{vf:"Louis XVIII est le frère de Louis XVI.",t:1},
+{trou:"Le roi qui octroie la Charte en 1814 est Louis ___.",r:["XVIII","18"]}]},
+{p:1,id:"charte",t:"Charte constitutionnelle",d:"Texte octroyé par Louis XVIII en 1814 qui limite le pouvoir du roi",f:"frise1",L:["A"],
+e:"La Charte constitutionnelle (1814) est octroyée par Louis XVIII. La France devient une monarchie constitutionnelle : le roi garde l'essentiel du pouvoir, mais il y a deux chambres qui votent les lois, et des acquis de la Révolution sont conservés (égalité devant la loi, libertés). Le vote est censitaire : seuls les plus riches votent.",
+m:"« Octroyée » veut dire donnée par le roi, et non votée par le peuple : c'est une concession du roi, pas un droit.",v:[
+{q:"Qu'est-ce que la Charte de 1814 ?",a:"Un texte constitutionnel octroyé par Louis XVIII",w:["Une déclaration d'indépendance","Un traité de paix avec l'Autriche","Une loi qui instaure le suffrage universel"]},
+{q:"Avec la Charte, quel régime a la France ?",a:"Une monarchie constitutionnelle",w:["Une monarchie absolue","Une république","Un empire"]},
+{vf:"La Charte de 1814 établit le suffrage universel.",t:0},
+{vf:"La Charte conserve des acquis de la Révolution, comme l'égalité devant la loi.",t:1},
+{trou:"Sous la Restauration, le vote est ___ : seuls les plus riches votent.",r:["censitaire"]}]},
+{p:1,id:"charles10",t:"Charles X",d:"Roi de 1824 à 1830, ultraroyaliste, renversé par les Trois Glorieuses",f:"frise1",L:["B"],
+e:"Charles X, frère de Louis XVIII, règne de 1824 à 1830. Ultraroyaliste, il veut revenir à l'Ancien Régime (sacre à Reims en 1825). Ses ordonnances de juillet 1830, qui suppriment la liberté de la presse et dissolvent la Chambre, provoquent la révolution des Trois Glorieuses.",
+m:"Charles X veut effacer la Révolution… et c'est justement lui qui en provoque une nouvelle.",v:[
+{q:"Quelle politique mène Charles X ?",a:"Une politique ultraroyaliste, pour revenir à l'Ancien Régime",w:["Une politique libérale","Une politique républicaine","Une politique favorable aux nationalités"]},
+{q:"Qu'est-ce qui déclenche la révolution de 1830 ?",a:"Les ordonnances de Charles X contre la presse et la Chambre",w:["La mort de Louis XVIII","Le congrès de Vienne","Le massacre de Chios"]},
+{q:"Charles X règne de…",a:"1824 à 1830",w:["1814 à 1824","1830 à 1848","1815 à 1830"]},
+{vf:"Charles X est renversé par la révolution de 1830.",t:1},
+{trou:"Le roi renversé en 1830 est Charles ___.",r:["X","10"]}]},
+{p:2,id:"glorieuses",t:"Trois Glorieuses",d:"Révolution parisienne des 27, 28 et 29 juillet 1830 qui renverse Charles X",f:"frise1",L:["C"],
+e:"Les Trois Glorieuses (27, 28 et 29 juillet 1830) sont trois journées de révolution à Paris, sur les barricades, contre les ordonnances de Charles X. Le roi est renversé et remplacé par Louis-Philippe : c'est le début de la monarchie de Juillet.",
+m:"Trois jours de juillet 1830 : les 27, 28 et 29. C'est la scène du tableau de Delacroix « La Liberté guidant le peuple ».",v:[
+{q:"Que sont les Trois Glorieuses ?",a:"Trois journées de révolution à Paris en juillet 1830",w:["Trois victoires de Napoléon","Trois rois de la Restauration","Les trois révolutions de 1848"]},
+{q:"Quelles sont les dates des Trois Glorieuses ?",a:"27, 28 et 29 juillet 1830",w:["22, 23 et 24 février 1848","14, 15 et 16 juillet 1789","4, 5 et 6 juin 1814"]},
+{vf:"Les Trois Glorieuses ont lieu en 1848.",t:0},
+{vf:"Les Trois Glorieuses renversent Charles X.",t:1},
+{trou:"La révolution de juillet 1830 est appelée les Trois ___.",r:["Glorieuses"]}]},
+{p:2,id:"louisphilippe",t:"Louis-Philippe",d:"« Roi des Français » de 1830 à 1848 : la monarchie de Juillet",f:"frise1",L:["C"],
+e:"Après les Trois Glorieuses, Louis-Philippe d'Orléans devient « roi des Français » (et non plus « roi de France ») : c'est la monarchie de Juillet (1830-1848). Plus libérale, elle reprend le drapeau tricolore, mais le vote reste censitaire. Il est renversé par la révolution de février 1848.",
+m:"« Roi des Français » et non « roi de France » : il tient son pouvoir des Français, pas de Dieu. Il règne 18 ans, de 1830 à 1848.",v:[
+{q:"Quel titre prend Louis-Philippe ?",a:"Roi des Français",w:["Roi de France","Empereur des Français","Président de la République"]},
+{q:"Le régime de Louis-Philippe s'appelle…",a:"La monarchie de Juillet",w:["La Restauration","La IIe République","Le Second Empire"]},
+{q:"Louis-Philippe règne de…",a:"1830 à 1848",w:["1814 à 1824","1824 à 1830","1848 à 1852"]},
+{vf:"Sous Louis-Philippe, tous les hommes peuvent voter.",t:0},
+{trou:"Louis-Philippe règne de 1830 à ___.",r:["1848"]}]},
+{p:2,id:"liberalisme",t:"Libéralisme",d:"Idées qui défendent les libertés individuelles et limitent le pouvoir par une constitution",
+e:"Le libéralisme défend les libertés individuelles (d'expression, de la presse, de culte), l'égalité devant la loi et la limitation du pouvoir du souverain par une constitution et des assemblées élues. Ces idées viennent de la Révolution française.",
+m:"Libéralisme vient de « liberté » : des libertés (presse, opinion, culte) et un pouvoir encadré par une constitution.",v:[
+{q:"Que défend le libéralisme ?",a:"Les libertés individuelles et un pouvoir limité par une constitution",w:["Le pouvoir absolu du roi","L'unité d'un peuple dans un même État","Le retour à l'Ancien Régime"]},
+{vf:"Les idées libérales sont issues de la Révolution française.",t:1},
+{vf:"Le libéralisme défend la censure de la presse.",t:0},
+{trou:"L'idéologie qui défend les libertés individuelles est le ___.",r:["libéralisme"]}]},
+{p:2,id:"nation",t:"Nation",d:"Communauté qui partage langue, histoire, culture et la volonté de vivre ensemble",
+e:"Une nation est une communauté d'hommes et de femmes qui partagent une langue, une histoire, une culture, et qui ont la volonté de vivre ensemble, si possible dans un même État.",
+m:"Une nation, c'est ce qui rassemble (langue, histoire, culture) plus l'envie de vivre ensemble.",v:[
+{q:"Qu'est-ce qu'une nation ?",a:"Une communauté qui partage une histoire, une culture et la volonté de vivre ensemble",w:["Un territoire dirigé par un roi","Une alliance entre grandes puissances","Un parti politique"]},
+{vf:"La langue et l'histoire communes sont des éléments qui forment une nation.",t:1}]},
+{p:2,id:"nationalites",t:"Mouvement des nationalités",d:"Volonté des peuples de former leur propre État, unifié ou indépendant",
+e:"Le mouvement des nationalités (on parle aussi de nationalisme) est la volonté des peuples dominés ou divisés de former leur propre État-nation : s'unifier (Italiens, Allemands) ou devenir indépendants (Grecs, Belges, Polonais).",
+m:"Deux objectifs possibles : s'unifier (Italie, Allemagne) ou se libérer d'un empire (Grèce, Belgique, Pologne).",v:[
+{q:"Que veut le mouvement des nationalités ?",a:"Que chaque peuple forme son propre État, unifié ou indépendant",w:["Que les rois retrouvent leur pouvoir","Que l'Europe forme un seul État","Que les frontières de 1815 soient respectées"]},
+{q:"Quel peuple veut s'unifier au XIXe siècle ?",a:"Les Italiens",w:["Les Grecs","Les Belges","Les Polonais"]},
+{vf:"Les Grecs veulent se libérer de l'Empire ottoman.",t:1},
+{trou:"La volonté des peuples de former leur propre État s'appelle le mouvement des ___.",r:["nationalités"]}]},
+{p:2,id:"chios",t:"Massacre de Chios",d:"Massacre des Grecs de l'île de Chios par les Ottomans en 1822",f:"frise2",L:["B"],
+e:"En 1822, pendant la guerre d'indépendance grecque (commencée en 1821), les Ottomans massacrent la population grecque de l'île de Chios. Peint par Delacroix (1824), ce massacre émeut l'opinion européenne : c'est le philhellénisme, le soutien aux Grecs.",
+m:"Chios, c'est en 1822, un an après le début de la révolte grecque. Le tableau de Delacroix pousse l'Europe à soutenir les Grecs.",v:[
+{q:"En quelle année a lieu le massacre de Chios ?",a:"1822",w:["1815","1830","1848"]},
+{q:"Qui commet le massacre de Chios ?",a:"Les Ottomans",w:["Les Autrichiens","Les Russes","Les Français"]},
+{vf:"Le massacre de Chios provoque un mouvement de soutien aux Grecs en Europe.",t:1},
+{trou:"Le massacre de l'île de ___ a lieu en 1822.",r:["Chios"]},
+{trou:"Le soutien des Européens à la cause grecque s'appelle le ___.",r:["philhellénisme"]}]},
+{p:2,id:"grece",t:"Indépendance de la Grèce",d:"Obtenue en 1830 face à l'Empire ottoman, avec l'aide des puissances européennes",f:"frise2",L:["C"],
+e:"Les Grecs se révoltent contre l'Empire ottoman en 1821. Avec l'aide du Royaume-Uni, de la France et de la Russie (victoire navale de Navarin en 1827), la Grèce obtient son indépendance en 1830 : c'est un succès du mouvement des nationalités.",
+m:"Pour la Grèce : révolte en 1821, Chios en 1822, Navarin en 1827, indépendance en 1830. Elle gagne parce que les grandes puissances l'aident.",v:[
+{q:"Contre quel empire les Grecs luttent-ils ?",a:"L'Empire ottoman",w:["L'Empire d'Autriche","L'Empire russe","L'Empire français"]},
+{q:"Quand la Grèce devient-elle indépendante ?",a:"1830",w:["1815","1822","1848"]},
+{q:"Pourquoi l'indépendance grecque réussit-elle ?",a:"Parce que des grandes puissances européennes l'aident",w:["Parce que l'Empire ottoman l'accepte sans combattre","Grâce au congrès de Vienne","Grâce à Mazzini"]},
+{vf:"L'indépendance de la Grèce est un succès du mouvement des nationalités.",t:1},
+{trou:"La Grèce devient indépendante en ___.",r:["1830"]}]},
+{p:2,id:"belgique",t:"Indépendance de la Belgique",d:"Révolution de 1830 à Bruxelles contre les Pays-Bas",f:"frise2",L:["C"],
+e:"En 1830, inspirés par les Trois Glorieuses, les Belges se soulèvent à Bruxelles contre la domination des Pays-Bas. La Belgique proclame son indépendance en 1830, reconnue par les grandes puissances en 1831 : elle devient une monarchie constitutionnelle (roi Léopold Ier).",
+m:"En 1830, c'est l'effet domino : Paris (juillet) inspire Bruxelles (août-septembre). La Belgique réussit, la Pologne échoue.",v:[
+{q:"Contre qui les Belges se révoltent-ils en 1830 ?",a:"Les Pays-Bas",w:["La France","L'Autriche","La Prusse"]},
+{q:"Quelle révolution inspire les Belges en 1830 ?",a:"Les Trois Glorieuses à Paris",w:["La révolution grecque","Le printemps des peuples","La révolution polonaise"]},
+{vf:"La Belgique devient indépendante après une révolution en 1830.",t:1},
+{trou:"En 1830, les Belges se soulèvent dans la ville de ___.",r:["Bruxelles"]}]},
+{p:2,id:"pologne",t:"Soulèvement de la Pologne",d:"Insurrection de 1830-1831 contre la Russie, écrasée par l'armée du tsar",f:"frise2",L:["D"],
+e:"En novembre 1830, les Polonais de Varsovie se soulèvent contre la domination russe. Sans aide des autres puissances, l'insurrection est écrasée par l'armée du tsar en 1831 : c'est un échec du mouvement des nationalités.",
+m:"La Pologne échoue en 1830 parce que personne ne l'aide : la Russie l'écrase en 1831. La Grèce, elle, est aidée et réussit.",v:[
+{q:"Contre quelle puissance les Polonais se soulèvent-ils en 1830 ?",a:"La Russie",w:["L'Empire ottoman","La France","Les Pays-Bas"]},
+{q:"Comment se termine le soulèvement polonais ?",a:"Il est écrasé par l'armée russe en 1831",w:["Par l'indépendance de la Pologne","Par l'union avec l'Allemagne","Par une victoire grâce à la France"]},
+{vf:"Le soulèvement polonais de 1830 est un succès.",t:0},
+{trou:"Le soulèvement polonais de 1830 est écrasé par la ___.",r:["Russie"]}]},
+{p:2,id:"mazzini",t:"Mazzini",d:"Révolutionnaire italien, fondateur de la Jeune Italie (1831), pour une Italie unie et républicaine",
+e:"Giuseppe Mazzini est un révolutionnaire italien. En 1831, il fonde la Jeune Italie, une association secrète qui veut unifier l'Italie sous la forme d'une république. En 1849, il dirige la République romaine, finalement écrasée.",
+m:"Mazzini, c'est la Jeune Italie (1831) : il veut une Italie unie et républicaine.",v:[
+{q:"Qui est Mazzini ?",a:"Un révolutionnaire italien qui veut unifier l'Italie",w:["Le chancelier autrichien","Le roi de Piémont","Un philosophe grec"]},
+{q:"Quelle organisation Mazzini fonde-t-il en 1831 ?",a:"La Jeune Italie",w:["La Sainte-Alliance","Le concert européen","Le Parlement de Francfort"]},
+{vf:"Mazzini souhaite une Italie unie et républicaine.",t:1},
+{trou:"Mazzini fonde la Jeune ___ en 1831.",r:["Italie"]}]},
+{p:2,id:"risorgimento",t:"Risorgimento",d:"« Renaissance » : mouvement pour l'unification de l'Italie",
+e:"Le Risorgimento (« renaissance » en italien) désigne le mouvement politique et culturel pour l'unification de l'Italie au XIXe siècle. En 1848-1849, il échoue face à l'Autriche ; l'unité ne sera réalisée qu'en 1861.",
+m:"Risorgimento veut dire « renaissance » : faire renaître une Italie unie.",v:[
+{q:"Que signifie Risorgimento ?",a:"Renaissance",w:["Révolution","Indépendance","République"]},
+{q:"Le Risorgimento est le mouvement pour…",a:"L'unification de l'Italie",w:["L'indépendance de la Grèce","L'unification de l'Allemagne","Le retour de Napoléon"]},
+{vf:"L'unité italienne est réalisée dès 1848.",t:0},
+{trou:"Le mouvement d'unification de l'Italie s'appelle le ___.",r:["Risorgimento"]}]},
+{p:3,id:"fevrier1848",t:"Révolution de février 1848",d:"Révolution parisienne qui renverse Louis-Philippe et proclame la IIe République",f:"frise1",L:["D"],
+e:"En février 1848 (22-24 février), après l'interdiction d'un banquet républicain, les Parisiens dressent des barricades. Louis-Philippe abdique et la IIe République est proclamée. C'est la deuxième révolution française de la période, après celle de 1830.",
+m:"Les deux révolutions françaises : juillet 1830 (les Trois Glorieuses, qui amènent un nouveau roi) et février 1848 (qui amène la République).",v:[
+{q:"Quel régime naît de la révolution de février 1848 ?",a:"La IIe République",w:["La monarchie de Juillet","La Restauration","Le Premier Empire"]},
+{q:"Quel roi est renversé en février 1848 ?",a:"Louis-Philippe",w:["Charles X","Louis XVIII","Louis XVI"]},
+{q:"Quelles sont les deux révolutions françaises du chapitre ?",a:"1830 et 1848",w:["1789 et 1830","1815 et 1848","1830 et 1871"]},
+{vf:"Les « deux révolutions françaises » du chapitre sont celles de 1830 et de 1848.",t:1},
+{trou:"En février 1848, Louis-Philippe est renversé et la ___ République est proclamée.",r:["IIe","2e","II","deuxième","seconde"]}]},
+{p:3,id:"acquis1848",t:"Acquis de 1848 en France",d:"Suffrage universel masculin et abolition de l'esclavage",
+e:"La IIe République adopte le suffrage universel masculin (mars 1848) : tous les hommes majeurs peuvent voter, sans condition de richesse. Elle abolit l'esclavage dans les colonies (27 avril 1848, grâce à Victor Schœlcher) et proclame les libertés de presse et de réunion.",
+m:"1848 marque deux grandes premières : tous les hommes peuvent voter, et l'esclavage est aboli (Schœlcher).",v:[
+{q:"Quelle grande mesure prend la IIe République en 1848 ?",a:"Le suffrage universel masculin",w:["Le droit de vote des femmes","Le retour du vote censitaire","Le sacre du roi à Reims"]},
+{q:"Qui est associé à l'abolition de l'esclavage en 1848 ?",a:"Victor Schœlcher",w:["Metternich","Charles X","Mazzini"]},
+{vf:"En 1848, les femmes obtiennent le droit de vote.",t:0},
+{vf:"L'esclavage est aboli dans les colonies françaises en 1848.",t:1},
+{trou:"En 1848, la France adopte le suffrage universel ___.",r:["masculin"]}]},
+{p:3,id:"juin1848",t:"Journées de Juin 1848",d:"Révolte ouvrière à Paris réprimée dans le sang",
+e:"En juin 1848, la fermeture des Ateliers nationaux (qui donnaient du travail aux chômeurs) provoque une révolte ouvrière à Paris, durement réprimée par l'armée. En décembre 1848, Louis-Napoléon Bonaparte est élu président : la République devient de plus en plus conservatrice.",
+m:"Février, c'est l'espoir ; juin, la répression ; décembre, l'élection de Louis-Napoléon. En France, 1848 commence bien mais tourne court.",v:[
+{q:"Que se passe-t-il en juin 1848 à Paris ?",a:"Une révolte ouvrière durement réprimée",w:["La proclamation de la République","Le sacre de Louis-Philippe","L'abolition de l'esclavage"]},
+{q:"Qui est élu président en décembre 1848 ?",a:"Louis-Napoléon Bonaparte",w:["Louis-Philippe","Mazzini","Charles X"]},
+{vf:"Les journées de Juin 1848 montrent les limites de la IIe République.",t:1},
+{trou:"La fermeture des Ateliers ___ provoque la révolte de juin 1848.",r:["nationaux"]}]},
+{p:3,id:"printemps",t:"Printemps des peuples",d:"Vague de révolutions libérales et nationales en Europe en 1848-1849",f:"frise2",L:["E"],
+e:"Le printemps des peuples désigne la vague de révolutions qui touche une grande partie de l'Europe en 1848-1849 (France, Empire d'Autriche, États allemands, Italie). Les peuples réclament des libertés (libéralisme) et le droit de former leur nation (nationalisme).",
+m:"On parle de « printemps » parce que les peuples se réveillent tous en même temps, en 1848, partout en Europe.",v:[
+{q:"Qu'est-ce que le printemps des peuples ?",a:"Une vague de révolutions libérales et nationales en Europe en 1848-1849",w:["Une série de congrès diplomatiques","Les révolutions de 1830","La guerre d'indépendance grecque"]},
+{q:"Quand a lieu le printemps des peuples ?",a:"1848-1849",w:["1814-1815","1830-1831","1821-1830"]},
+{vf:"Le printemps des peuples ne touche que la France.",t:0},
+{trou:"La vague de révolutions de 1848 en Europe est appelée le printemps des ___.",r:["peuples"]}]},
+{p:3,id:"autriche1848",t:"Révolutions dans l'Empire d'Autriche",d:"Vienne se soulève, Metternich s'enfuit ; Hongrois et Tchèques réclament leur autonomie",
+e:"En mars 1848, Vienne se soulève et Metternich doit s'enfuir. Les peuples de l'Empire d'Autriche réclament leur autonomie (Hongrois avec Kossuth, Tchèques à Prague). Mais l'armée reprend le contrôle : la Hongrie est écrasée en 1849 avec l'aide de la Russie. Acquis durable : l'abolition du servage.",
+m:"L'Empire d'Autriche rassemble beaucoup de peuples (Allemands, Hongrois, Tchèques, Italiens…) : c'est pour ça que les mouvements nationaux le menacent autant.",v:[
+{q:"Que devient Metternich en mars 1848 ?",a:"Il est chassé et s'enfuit de Vienne",w:["Il devient empereur","Il organise un nouveau congrès","Il proclame la République"]},
+{q:"Comment se termine la révolte hongroise ?",a:"Elle est écrasée en 1849 avec l'aide de la Russie",w:["Par l'indépendance de la Hongrie","Par l'union avec l'Italie","Par un accord avec la France"]},
+{vf:"En 1848, les Hongrois obtiennent durablement leur indépendance.",t:0},
+{trou:"En 1848, l'Empire d'Autriche abolit le ___.",r:["servage"]}]},
+{p:3,id:"francfort",t:"Parlement de Francfort",d:"Assemblée de 1848 qui tente d'unifier l'Allemagne, en vain",
+e:"En 1848, un Parlement réunit à Francfort des représentants des États allemands pour unifier l'Allemagne et lui donner une constitution libérale. En 1849, il offre la couronne impériale au roi de Prusse, qui la refuse : c'est un échec.",
+m:"À Francfort en 1848, les Allemands veulent l'unité, mais le roi de Prusse refuse une couronne « offerte par le peuple ».",v:[
+{q:"Quel est le but du Parlement de Francfort en 1848 ?",a:"Unifier l'Allemagne avec une constitution libérale",w:["Rétablir le congrès de Vienne","Rendre la Pologne indépendante","Soutenir les Grecs"]},
+{q:"Pourquoi le Parlement de Francfort échoue-t-il ?",a:"Le roi de Prusse refuse la couronne impériale",w:["L'Allemagne est envahie par la France","Mazzini s'y oppose","Le Royaume-Uni l'interdit"]},
+{vf:"L'Allemagne est unifiée en 1849.",t:0},
+{trou:"En 1848, un Parlement se réunit à ___ pour unifier l'Allemagne.",r:["Francfort"]}]},
+{p:3,id:"italie1848",t:"L'Italie en 1848-1849",d:"Révoltes contre l'Autriche et République romaine de Mazzini, toutes écrasées",
+e:"En 1848, les Italiens se révoltent contre l'Autriche (Milan, Venise) et le roi de Piémont-Sardaigne lui déclare la guerre, mais il est battu (Custoza en 1848, Novare en 1849). La République romaine de Mazzini (1849) est écrasée par les troupes françaises. Le Risorgimento échoue pour le moment.",
+m:"En Italie, l'Autriche l'emporte au Nord et la France écrase Rome. C'est un échec, mais l'idée d'unité reste bien vivante.",v:[
+{q:"Qui écrase la République romaine en 1849 ?",a:"Les troupes françaises",w:["Les troupes grecques","Les troupes belges","Les Piémontais"]},
+{q:"Quel État italien déclare la guerre à l'Autriche en 1848 ?",a:"Le Piémont-Sardaigne",w:["Le royaume de Naples","Les États pontificaux","La Toscane"]},
+{vf:"Les révolutions italiennes de 1848 aboutissent à l'unité de l'Italie.",t:0}]},
+{p:3,id:"bilan1848",t:"Bilan du printemps des peuples",d:"Échec presque partout, mais les idées libérales et nationales progressent",
+e:"Le printemps des peuples est surtout un échec : les souverains reprennent le contrôle en 1849 (Autriche, Prusse, Italie). Mais il laisse des acquis (suffrage universel masculin en France, abolition du servage en Autriche) et montre que les idées libérales et nationales ne peuvent plus disparaître.",
+m:"Bilan de 1848 : un échec sur le moment, mais les idées finissent par gagner (unité italienne en 1861, allemande en 1871).",v:[
+{q:"Quel est le bilan du printemps des peuples ?",a:"Un échec presque partout, mais les idées libérales et nationales progressent",w:["Une victoire totale des peuples","Le retour définitif de l'Ancien Régime","L'unification de l'Europe"]},
+{vf:"En 1849, les souverains reprennent le contrôle dans la plupart des pays.",t:1},
+{vf:"Le printemps des peuples ne laisse aucun acquis.",t:0}]},
+{p:4,id:"restauration",t:"Restauration",d:"Retour des monarchies et de l'ordre ancien après la Révolution et Napoléon",
+e:"La Restauration désigne le retour au pouvoir des monarchies et des dynasties chassées par la Révolution et Napoléon. En France, c'est le retour des Bourbons (Louis XVIII puis Charles X), de 1814-1815 à 1830.",
+m:"Restaurer, c'est remettre comme avant : on remet les rois sur leur trône.",v:[
+{q:"En France, la Restauration va de…",a:"1814-1815 à 1830",w:["1830 à 1848","1789 à 1799","1848 à 1852"]},
+{q:"Qu'est-ce que la Restauration ?",a:"Le retour des monarchies chassées par la Révolution",w:["Une révolution libérale","La reconstruction de Paris","L'unification de l'Italie"]},
+{vf:"Charles X est un roi de la Restauration.",t:1},
+{trou:"Le retour des Bourbons sur le trône de France s'appelle la ___.",r:["Restauration"]}]},
+{p:4,id:"revolution",t:"Révolution",d:"Renversement brutal d'un régime politique, souvent par un soulèvement populaire",
+e:"Une révolution est un changement brutal de régime politique, souvent provoqué par un soulèvement populaire (barricades, insurrection). Entre 1814 et 1848, la France en connaît deux : en 1830 et en 1848.",
+m:"Une révolution, c'est quand tout bascule d'un coup : le régime tombe et un autre le remplace.",v:[
+{q:"Qu'est-ce qu'une révolution ?",a:"Un renversement brutal d'un régime politique",w:["Une réforme votée par le roi","Un traité de paix","Une élection"]},
+{vf:"La France connaît deux révolutions entre 1814 et 1848.",t:1}]},
+{p:4,id:"monarchie",t:"Monarchie constitutionnelle",d:"Régime où le pouvoir du roi est limité par une constitution",
+e:"Une monarchie constitutionnelle est un régime dans lequel le roi gouverne, mais ses pouvoirs sont limités par une constitution (en France, la Charte) et par des assemblées. C'est le régime de la France de 1814 à 1848.",
+m:"Un roi limité par un texte, c'est une monarchie constitutionnelle. Un roi sans limite, c'est une monarchie absolue.",v:[
+{q:"Dans une monarchie constitutionnelle…",a:"Les pouvoirs du roi sont limités par une constitution",w:["Le roi a tous les pouvoirs","Il n'y a pas de roi","Le peuple élit le roi"]},
+{q:"De quand à quand la France est-elle une monarchie constitutionnelle ?",a:"De 1814 à 1848",w:["De 1789 à 1792","De 1848 à 1852","De 1830 à 1871"]},
+{trou:"Un régime où le roi est limité par une constitution est une monarchie ___.",r:["constitutionnelle"]}]},
+{p:4,id:"barricades",t:"Barricades",d:"Obstacles dressés dans les rues par les insurgés",
+e:"Les barricades sont des obstacles (pavés, meubles, charrettes) dressés dans les rues par les insurgés pour se protéger de l'armée. Elles sont le symbole des révolutions parisiennes de 1830 et 1848.",
+m:"Des pavés, des meubles, des charrettes : la barricade est le symbole des Trois Glorieuses et de 1848.",v:[
+{q:"Que sont les barricades ?",a:"Des obstacles dressés dans les rues par les insurgés",w:["Des forteresses royales","Des lois contre la presse","Des frontières fixées à Vienne"]},
+{vf:"Les barricades sont un symbole des révolutions parisiennes de 1830 et 1848.",t:1},
+{trou:"Les insurgés dressent des ___ dans les rues de Paris.",r:["barricades"]}]},
+{p:4,id:"methode",t:"Question problématisée",d:"Réponse organisée en parties, avec arguments et exemples datés",
+e:"Pour la question problématisée : 1) analyser le sujet (bornes chronologiques, espaces, mots-clés) ; 2) introduction avec contexte, problématique et annonce du plan ; 3) deux ou trois parties avec arguments, exemples précis et datés, vocabulaire du cours ; 4) conclusion qui répond clairement à la question.",
+m:"La méthode en 4 étapes : analyser le sujet, rédiger l'introduction (problématique et plan), argumenter avec des exemples datés, conclure en répondant à la question.",v:[
+{q:"Que doit contenir l'introduction d'une question problématisée ?",a:"Le contexte, la problématique et l'annonce du plan",w:["Uniquement la conclusion","La liste de toutes les dates","Un résumé de chaque document"]},
+{q:"Que faut-il dans chaque partie du développement ?",a:"Des arguments, des exemples précis et datés, du vocabulaire du cours",w:["Uniquement son opinion personnelle","Seulement des dates","Une citation par phrase"]},
+{vf:"La conclusion doit répondre à la question posée.",t:1}]}
+];
+const X=B.map(()=>({}));
+// Questions rédigées (mode difficile) : n = notion, i = idées (k = mots-clés sans accents, o:1 = bonus), pg = pièges
+const O=[
+{n:"vienne",q:["Qu'est-ce que le congrès de Vienne et que décide-t-il ?","Présente le congrès de Vienne."],
+ i:[{n:"il a lieu en 1814-1815",k:["1815","1814"]},{n:"il réunit les vainqueurs de Napoléon",k:["vainqu","napoleon","autriche","prusse","russie","royaume uni","angleterre","puissance"]},{n:"il restaure les monarchies",k:["restaur","monarchi","roi","legitim","souverain"]},{n:"il ne tient pas compte des peuples",k:["peuple","nationalit","ignor","sans tenir"],o:1},{n:"il est organisé par Metternich",k:["metternich"],o:1}],
+ e:"Le congrès de Vienne (1814-1815) réunit les vainqueurs de Napoléon, autour de Metternich. Il restaure les monarchies et redessine les frontières selon les intérêts des souverains, sans tenir compte des peuples."},
+{n:"metternich",q:["Qui est Metternich et quel rôle joue-t-il ?"],
+ i:[{n:"chancelier autrichien",k:["autrich","chancelier"]},{n:"organisateur du congrès de Vienne",k:["vienne","congres"]},{n:"défenseur de l'ordre conservateur, contre les révolutions",k:["conserva","ordre","combat","reprim","contre","absolu","monarchi"]},{n:"chassé en 1848",k:["1848","chass","enfui","fuit"],o:1}],
+ e:"Metternich est le chancelier d'Autriche qui organise le congrès de Vienne. Symbole de l'ordre conservateur, il combat les idées libérales et nationales, jusqu'à sa fuite lors de la révolution de mars 1848."},
+{n:"concert",q:["Qu'est-ce que le concert européen ?"],
+ i:[{n:"les grandes puissances",k:["puissance","pays","etats","autriche","russie","prusse","royaume"]},{n:"s'entendent et se concertent",k:["entente","entend","accord","allian","ensemble","reuni","concert"]},{n:"pour maintenir l'ordre et la paix",k:["ordre","paix","eviter","revolution","stabil","maintenir"]}],
+ e:"Le concert européen est l'entente des grandes puissances (Autriche, Prusse, Russie, Royaume-Uni, puis France) pour maintenir la paix et l'ordre de 1815, en intervenant si besoin contre les révolutions."},
+{n:"charte",q:["Qu'est-ce que la Charte de 1814 ?"],
+ i:[{n:"octroyée par Louis XVIII",k:["louis xviii","louis 18","roi","octroy"]},{n:"une monarchie constitutionnelle qui limite le pouvoir du roi",k:["constitution","limit","chambre","assemblee"]},{n:"elle garde des acquis de la Révolution",k:["egalite","liberte","acquis","revolution"],o:1},{n:"le vote reste censitaire",k:["censitaire","riche"],o:1}],
+ pg:[[["suffrage universel"],"Attention : sous la Charte, le vote est censitaire, pas universel."]],
+ e:"La Charte de 1814 est un texte constitutionnel octroyé par Louis XVIII : la France devient une monarchie constitutionnelle, qui garde des acquis de la Révolution, avec un vote censitaire."},
+{n:"charles10",q:["Pourquoi Charles X est-il renversé ?"],
+ i:[{n:"il est ultraroyaliste et veut revenir à l'Ancien Régime",k:["ultra","ancien regime","absolu","autorit"]},{n:"ses ordonnances de juillet 1830 (presse, Chambre)",k:["ordonnance","presse","censure","chambre","dissou"]},{n:"la révolution des Trois Glorieuses en 1830",k:["glorieuse","1830","juillet","revolution","barricade"]}],
+ e:"Charles X, ultraroyaliste, veut revenir à l'Ancien Régime. Ses ordonnances de juillet 1830 contre la presse et la Chambre provoquent la révolution des Trois Glorieuses (27-29 juillet 1830), qui le renverse."},
+{n:"glorieuses",q:["Explique les causes et les conséquences des Trois Glorieuses.","Que se passe-t-il en France en juillet 1830 ?"],
+ i:[{n:"les ordonnances de Charles X",k:["ordonnance","charles x","charles 10","presse","censure"]},{n:"trois jours de révolution à Paris, sur les barricades",k:["barricade","paris","juillet","insurrection","revolt","revolution","emeute","27","29"]},{n:"Louis-Philippe devient roi des Français",k:["louis philippe","philippe","orleans","monarchie de juillet"]}],
+ e:"Les ordonnances de Charles X provoquent trois journées de révolution à Paris (27, 28, 29 juillet 1830). Charles X est renversé et Louis-Philippe devient « roi des Français » : c'est la monarchie de Juillet."},
+{n:"liberalisme",q:["Qu'est-ce que le libéralisme ?","Quelles sont les revendications des libéraux ?"],
+ i:[{n:"les libertés individuelles (presse, expression, culte)",k:["libert","presse","expression","culte","opinion"]},{n:"une constitution qui limite le pouvoir",k:["constitution","limit","assemblee","parlement","charte","pouvoir du roi"]},{n:"des idées issues de la Révolution française",k:["revolution","1789"],o:1}],
+ e:"Le libéralisme défend les libertés individuelles (presse, expression, culte), l'égalité devant la loi et un pouvoir limité par une constitution et des assemblées élues. Ces idées sont issues de la Révolution française."},
+{n:"nationalites",q:["Qu'est-ce que le mouvement des nationalités ?","Que réclament les peuples dans le mouvement des nationalités ?"],
+ i:[{n:"des peuples qui forment une nation",k:["peuple","nation"]},{n:"veulent leur propre État, unifié ou indépendant",k:["etat","pays","independ","unif","unite","libere"]},{n:"des exemples (Grecs, Italiens, Polonais…)",k:["grec","itali","allemand","allemagne","pologne","polonais","belg"],o:1}],
+ e:"Le mouvement des nationalités est la volonté des peuples dominés ou divisés de former leur propre État-nation : s'unifier (Italiens, Allemands) ou devenir indépendants (Grecs, Belges, Polonais)."},
+{n:"grece",q:["Comment la Grèce obtient-elle son indépendance ?"],
+ i:[{n:"révolte contre l'Empire ottoman",k:["ottoman","turc"]},{n:"aide des puissances européennes",k:["aide","soutien","france","royaume","angleterre","russie","navarin","puissance","philhellen"]},{n:"indépendance en 1830",k:["1830"]},{n:"le massacre de Chios (1822)",k:["chios","1822"],o:1}],
+ e:"Les Grecs se révoltent contre l'Empire ottoman en 1821. Après le massacre de Chios (1822), l'opinion européenne les soutient ; aidés par le Royaume-Uni, la France et la Russie (Navarin, 1827), ils obtiennent leur indépendance en 1830."},
+{n:"pologne",q:["Pourquoi l'indépendance grecque réussit-elle alors que le soulèvement polonais échoue ?","Compare la Grèce et la Pologne vers 1830."],
+ i:[{n:"la Grèce est aidée par les grandes puissances",k:["aide","soutien","puissance","navarin","france","angleterre","royaume uni"]},{n:"la Pologne, seule, est écrasée par la Russie",k:["russ","ecras","tsar","seul","isol","personne"]},{n:"les dates (1830, 1831)",k:["1830","1831"],o:1}],
+ e:"La Grèce réussit car elle est soutenue par les grandes puissances (Royaume-Uni, France, Russie) et devient indépendante en 1830. La Pologne, isolée, voit son soulèvement de 1830 écrasé par l'armée russe en 1831."},
+{n:"mazzini",q:["Qui est Mazzini et que veut-il ?"],
+ i:[{n:"un révolutionnaire italien",k:["itali","revolutionnaire"]},{n:"fondateur de la Jeune Italie (1831)",k:["jeune italie","1831"]},{n:"il veut unifier l'Italie",k:["unif","unite","unir","risorgimento"]},{n:"sous la forme d'une république",k:["republi"],o:1}],
+ e:"Mazzini est un révolutionnaire italien qui fonde la Jeune Italie en 1831 pour unifier l'Italie sous la forme d'une république. En 1849, il dirige la République romaine, écrasée par les troupes françaises."},
+{n:"fevrier1848",q:["Que se passe-t-il en France en février 1848 ?","Quels sont les acquis de la révolution de 1848 en France ?"],
+ i:[{n:"Louis-Philippe est renversé",k:["louis philippe","roi","abdiq","renvers","chass","monarchie"]},{n:"la IIe République est proclamée",k:["republique"]},{n:"le suffrage universel masculin",k:["suffrage universel","vote","voter"]},{n:"l'abolition de l'esclavage",k:["esclavag"],o:1}],
+ e:"En février 1848, une révolution à Paris renverse Louis-Philippe : la IIe République est proclamée. Elle instaure le suffrage universel masculin et abolit l'esclavage (avril 1848)."},
+{n:"printemps",q:["Qu'est-ce que le printemps des peuples ?"],
+ i:[{n:"en 1848-1849",k:["1848","1849"]},{n:"une vague de révolutions dans toute l'Europe",k:["europe","revolution","plusieurs","partout","pays","vague"]},{n:"pour des libertés et pour les nations",k:["libera","liberte","national","nation","unite","independ"]},{n:"des exemples (Vienne, Francfort, Italie, Hongrie…)",k:["autriche","allemagne","itali","hongr","francfort","vienne","prague"],o:1}],
+ e:"Le printemps des peuples est la vague de révolutions libérales et nationales qui touche l'Europe en 1848-1849 : France, Empire d'Autriche (Vienne, Hongrie, Prague), États allemands (Parlement de Francfort), Italie."},
+{n:"bilan1848",q:["Quel est le bilan du printemps des peuples ?","Les révolutions de 1848 sont-elles un succès ?"],
+ i:[{n:"un échec presque partout (répression)",k:["echec","echou","ecras","reprim","repression","reprennent"]},{n:"mais quelques acquis",k:["suffrage","servage","esclavag","republique","acquis"]},{n:"les idées progressent pour l'avenir",k:["idee","progress","long terme","1861","1871","plus tard"],o:1}],
+ pg:[[["succes total","victoire totale"],"Attention : le printemps des peuples est surtout un échec à court terme."]],
+ e:"Le printemps des peuples est surtout un échec : les souverains reprennent le contrôle en 1849. Mais il laisse des acquis (suffrage universel masculin en France, abolition du servage en Autriche) et les idées libérales et nationales progressent (unités italienne en 1861 et allemande en 1871)."},
+{n:"restauration",q:["Qu'est-ce que la Restauration ?"],
+ i:[{n:"le retour des rois",k:["retour","roi","monarchi","bourbon","louis xviii","restaur"]},{n:"après la Révolution et Napoléon",k:["revolution","napoleon","empire"]},{n:"en France de 1814-1815 à 1830",k:["1814","1815","1830"],o:1}],
+ e:"La Restauration est le retour au pouvoir des monarchies chassées par la Révolution et Napoléon. En France, c'est le règne des Bourbons Louis XVIII et Charles X, de 1814-1815 à 1830."},
+{n:"methode",q:["Dans quelle mesure la période 1830-1848 marque-t-elle un tournant pour les nations ? Donne les grandes idées de ton plan."],
+ i:[{n:"les succès de 1830 (Trois Glorieuses, Grèce, Belgique)",k:["grece","belgi","glorieuse","louis philippe"]},{n:"les limites de 1830 (Pologne écrasée, Italie divisée)",k:["pologne","polonais","censitaire"]},{n:"les avancées de 1848 (République, suffrage universel, esclavage)",k:["republique","suffrage","esclavag","servage"]},{n:"les échecs de 1848 (répressions, Francfort, Italie, Hongrie)",k:["echec","ecras","juin","francfort","hongr","rome","reprim"]},{n:"une conclusion nuancée",k:["nuanc","tournant","mais","cependant","en partie"],o:1}],
+ e:"I. 1830, un premier tournant limité : succès (Trois Glorieuses, indépendances grecque et belge) mais limites (vote censitaire, Pologne écrasée, Italie et Allemagne divisées). II. 1848, un tournant plus profond mais inachevé : IIe République, suffrage universel masculin, abolition de l'esclavage, printemps des peuples ; mais répression de Juin, échecs à Francfort, en Italie et en Hongrie. Conclusion : un tournant pour les idées, pas encore pour les États."}
+];
+const ON=O.map(o=>o.n);
+const V="metternich mazzini risorgimento glorieuses barricades barricade restauration révolution révolutions révolutionnaire révolutionnaires constitutionnelle constitution monarchie monarchies libéralisme libéral libéraux libérale libérales nationalisme nationalités nationalité nation nations nationaux chios ottoman ottomans ottomane grèce grecs belgique belges pologne polonais hongrie hongrois autriche autrichien prusse russie russes vienne francfort bruxelles varsovie charte octroyée censitaire suffrage universel masculin esclavage servage république républicain républicaine ordonnances insurrection philhellénisme indépendance indépendante unification européen européenne europe puissances congrès souverains souverain légitimité équilibre conservateur peuples printemps italie italien italiens allemands allemagne piémont napoléon bonaparte ultraroyaliste problématique conclusion introduction abolition chancelier vainqueurs empire écrasée écrasé réprimée répression tournant succès échec échecs limites renversé proclamée".split(" ");
+// Frises chronologiques (lettre → événement)
+const FIGL={
+frise1:{A:"1814 : Charte, Louis XVIII roi",B:"1824 : Charles X devient roi",C:"1830 : Trois Glorieuses, Louis-Philippe roi",D:"1848 : révolution de février, IIe République"},
+frise2:{A:"1814-1815 : congrès de Vienne",B:"1822 : massacre de Chios",C:"1830 : indépendances grecque et belge",D:"1830-1831 : soulèvement polonais écrasé",E:"1848 : printemps des peuples"}};
+const FIGT={frise1:"Frise : la France de 1814 à 1848",frise2:"Frise : l'Europe de 1815 à 1848"};
+
+// Cours guidé : leçons courtes (h titre, p partie couleur, q parties du quiz final, min durée, c étapes)
+// Étape : h titre, t texte HTML (rédigé ici, pas de données externes), f frise, dv {q,a} « devine », ck notions pour la petite vérif, r idées à redire
+const L=[
+{h:"1814-1815 : les rois reprennent la main",p:1,q:[1,4],min:10,c:[
+{h:"Le point de départ",t:"<p>En <b>1789</b>, la Révolution française proclame des idées nouvelles : la <b>liberté</b>, l'<b>égalité</b> devant la loi, et l'idée que le pouvoir appartient à la <b>nation</b>, pas au roi.</p><p>Napoléon répand ensuite ces idées dans toute l'Europe en la conquérant. Mais en <b>1814-1815</b>, il est définitivement vaincu (Waterloo, 1815).</p>",
+ dv:{q:"Les rois qui ont battu Napoléon ont eu très peur de la Révolution. À ton avis, que vont-ils faire maintenant ?",a:"Effacer la Révolution : remettre les rois sur leur trône et empêcher toute nouvelle révolution. C'est le fil conducteur de tout le chapitre."}},
+{h:"Le congrès de Vienne",f:"frise2",t:"<p>De <b>1814 à 1815</b>, les vainqueurs (<b>Autriche, Prusse, Russie, Royaume-Uni</b>) se réunissent à <b>Vienne</b>, autour du chancelier autrichien <b>Metternich</b>, pour réorganiser l'Europe.</p><p>Deux principes : la <b>légitimité</b> (rendre leur trône aux anciennes dynasties) et l'<b>équilibre</b> (aucune puissance ne doit dominer). Les frontières sont tracées selon les intérêts des rois.</p>",ck:["vienne","principes","metternich"]},
+{h:"Les peuples oubliés",t:"<p>À Vienne, on ne demande pas leur avis aux peuples :</p><p>• les <b>Polonais</b> sont dominés surtout par la Russie ;<br>• les <b>Italiens</b> restent divisés, en partie sous domination autrichienne ;<br>• les <b>Allemands</b> sont éparpillés en 39 États ;<br>• les <b>Belges</b> sont rattachés aux Pays-Bas.</p>",
+ dv:{q:"À ton avis, que vont faire ensuite ces peuples divisés ou dominés ?",a:"Se révolter pour former leur propre État : c'est le mouvement des nationalités. Retiens bien ces 4 peuples : on les retrouve dans toute la suite du chapitre."},ck:["oublies"]},
+{h:"Metternich, le gardien de l'ordre",t:"<p>Pour que rien ne bouge, les grandes puissances s'entendent pour maintenir la paix et l'ordre : c'est le <b>concert européen</b>. Elles peuvent même intervenir pour écraser une révolution.</p><p><b>Metternich</b> en est le symbole : il combat les idées libérales et nationales partout en Europe.</p>",ck:["concert","metternich"]},
+{h:"En France : la Restauration",f:"frise1",t:"<p>En France, les Bourbons reviennent : c'est la <b>Restauration</b>. <b>Louis XVIII</b>, frère de Louis XVI, devient roi en 1814.</p><p>Il ne peut pas tout effacer : il octroie la <b>Charte constitutionnelle</b> (1814). La France devient une <b>monarchie constitutionnelle</b> : un roi, mais limité par un texte et des chambres. Des acquis de 1789 restent (égalité devant la loi). Mais le vote est <b>censitaire</b> : seuls les plus riches votent.</p>",ck:["charte","louis18","monarchie"]},
+{h:"Charles X veut revenir en arrière",f:"frise1",t:"<p>En <b>1824</b>, son frère <b>Charles X</b> lui succède. C'est un <b>ultraroyaliste</b> : il veut revenir à l'Ancien Régime (il se fait sacrer à Reims en 1825).</p><p>En juillet 1830, ses <b>ordonnances</b> suppriment la liberté de la presse et dissolvent la Chambre.</p>",
+ dv:{q:"Un roi qui supprime les libertés en 1830… que va-t-il se passer selon toi ?",a:"Une révolution ! Ce sont les Trois Glorieuses (27-28-29 juillet 1830). C'est le début de la leçon 2."},ck:["charles10","restauration"]},
+{h:"Retiens l'essentiel",r:["1814-1815 : au congrès de Vienne, les vainqueurs de Napoléon (autour de Metternich) restaurent les rois et ignorent les peuples.","Le concert européen veille à ce que rien ne bouge en Europe.","En France, c'est la Restauration : Louis XVIII et la Charte (1814), puis Charles X (1824), qui veut revenir à l'Ancien Régime."]}]},
+{h:"1815-1848 : libertés et nations relèvent la tête",p:2,q:[2],min:12,c:[
+{h:"Deux idées qui montent",t:"<p>Malgré Vienne, deux grandes idées héritées de la Révolution progressent :</p><p>• le <b>libéralisme</b> : défendre les <b>libertés</b> (presse, expression, culte) et limiter le pouvoir du roi par une <b>constitution</b> ;<br>• le <b>mouvement des nationalités</b> : chaque <b>nation</b> (un peuple qui partage langue, histoire, culture et veut vivre ensemble) doit avoir son propre <b>État</b>, unifié ou indépendant.</p>",ck:["liberalisme","nationalites","nation"]},
+{h:"Les Grecs se libèrent",f:"frise2",t:"<p>En <b>1821</b>, les Grecs se révoltent contre l'<b>Empire ottoman</b>. En <b>1822</b>, les Ottomans massacrent les habitants de l'île de <b>Chios</b>. Le tableau de Delacroix (1824) bouleverse l'Europe : c'est le <b>philhellénisme</b>.</p><p>Le Royaume-Uni, la France et la Russie interviennent (victoire de Navarin, 1827). En <b>1830</b>, la Grèce est <b>indépendante</b> : premier grand succès des nationalités.</p>",ck:["chios","grece"]},
+{h:"Juillet 1830 : les Trois Glorieuses",f:"frise1",t:"<p>Les 27, 28 et 29 juillet <b>1830</b>, les Parisiens dressent des <b>barricades</b> contre les ordonnances de Charles X : ce sont les <b>Trois Glorieuses</b>. Charles X est renversé.</p><p><b>Louis-Philippe</b> devient « <b>roi des Français</b> » : c'est la <b>monarchie de Juillet</b>, plus libérale (drapeau tricolore). Mais le vote reste censitaire.</p>",ck:["glorieuses","louisphilippe","barricades"]},
+{h:"1830, l'effet domino",t:"<p>La révolution de Paris donne des idées à d'autres peuples :</p><p>• <b>Belgique</b> : les Belges se soulèvent à <b>Bruxelles</b> contre les Pays-Bas et deviennent indépendants (1830, reconnus en 1831). <b>Succès.</b><br>• <b>Pologne</b> : en novembre 1830, Varsovie se soulève contre la <b>Russie</b>. Personne ne l'aide : l'armée du tsar l'écrase en <b>1831</b>. <b>Échec.</b></p>",
+ dv:{q:"Pourquoi la Grèce réussit-elle alors que la Pologne échoue ?",a:"La Grèce est aidée par les grandes puissances, la Pologne est seule face à la Russie. Retiens cette comparaison : c'est un très bon argument pour le devoir."},ck:["belgique","pologne"]},
+{h:"Les Italiens rêvent d'unité",t:"<p>L'Italie reste divisée et en partie dominée par l'Autriche. En <b>1831</b>, le révolutionnaire <b>Mazzini</b> fonde la <b>Jeune Italie</b> : il veut une Italie <b>unie et républicaine</b>.</p><p>Ce mouvement d'unification s'appelle le <b>Risorgimento</b>, la « renaissance » de l'Italie.</p>",ck:["mazzini","risorgimento"]},
+{h:"Retiens l'essentiel",r:["Le libéralisme (libertés + constitution) et le mouvement des nationalités (un État pour chaque nation) progressent malgré Vienne.","Succès : Grèce indépendante en 1830 (après Chios en 1822), Trois Glorieuses en juillet 1830 (Louis-Philippe roi des Français), Belgique indépendante.","Échecs : Pologne écrasée par la Russie (1831), Italie toujours divisée (Mazzini, Jeune Italie, 1831)."]}]},
+{h:"1848 : le printemps des peuples",p:3,q:[3],min:12,c:[
+{h:"Février 1848 : la République",f:"frise1",t:"<p>En <b>février 1848</b>, le gouvernement interdit un banquet républicain. Les Parisiens dressent des barricades : <b>Louis-Philippe abdique</b> et la <b>IIe République</b> est proclamée.</p><p>Deux grandes mesures : le <b>suffrage universel masculin</b> (tous les hommes votent) et l'<b>abolition de l'esclavage</b> (avril 1848, grâce à Victor Schœlcher).</p>",ck:["fevrier1848","acquis1848"]},
+{h:"Juin 1848 : la République se durcit",t:"<p>En <b>juin 1848</b>, la fermeture des <b>Ateliers nationaux</b>, qui donnaient du travail aux chômeurs, provoque une révolte ouvrière à Paris. L'armée la réprime dans le sang.</p><p>En décembre 1848, <b>Louis-Napoléon Bonaparte</b> est élu président. La République devient conservatrice.</p>",ck:["juin1848"]},
+{h:"La révolution s'étend à toute l'Europe",f:"frise2",t:"<p>En 1848-1849, les révolutions éclatent presque partout : c'est le <b>printemps des peuples</b>. Partout, on réclame des <b>libertés</b> et le droit des <b>nations</b>.</p><p>Dans l'<b>Empire d'Autriche</b>, Vienne se soulève en mars 1848 : <b>Metternich s'enfuit</b> ! Les Hongrois et les Tchèques réclament leur autonomie.</p>",ck:["printemps","autriche1848"]},
+{h:"Allemagne et Italie : l'unité échoue",t:"<p><b>Allemagne</b> : un Parlement se réunit à <b>Francfort</b> pour unifier le pays. En 1849, il offre la couronne au roi de Prusse, qui <b>refuse</b>.</p><p><b>Italie</b> : révoltes contre l'Autriche, mais le Piémont est battu. La <b>République romaine</b> de Mazzini (1849) est écrasée par les troupes françaises.</p><p><b>Hongrie</b> : écrasée en 1849 avec l'aide de la Russie.</p>",ck:["francfort","italie1848"]},
+{h:"Alors, échec ou réussite ?",dv:{q:"D'après ce que tu viens de voir, le printemps des peuples est-il un échec ou une réussite ?",a:"Les deux ! Échec à court terme : les rois reprennent le contrôle en 1849. Mais il reste des acquis (suffrage universel masculin en France, fin du servage en Autriche), et les idées ont gagné : l'Italie s'unifie en 1861, l'Allemagne en 1871. C'est exactement cette nuance qu'on attend dans le devoir."},ck:["bilan1848"]},
+{h:"Retiens l'essentiel",r:["Février 1848 : Louis-Philippe renversé, IIe République, suffrage universel masculin, abolition de l'esclavage. Mais Juin 1848 est réprimé.","Le printemps des peuples (1848-1849) touche toute l'Europe : Metternich chassé de Vienne, Parlement de Francfort, révoltes italiennes et hongroises.","Bilan : échec presque partout en 1849, mais les idées libérales et nationales ont progressé."]}]},
+{h:"Les mots du cours et la méthode du devoir",p:4,q:[4],min:8,c:[
+{h:"6 mots à maîtriser",t:"<p><b>Restauration</b> : retour des rois après la Révolution et Napoléon (en France, 1814-1830).<br><b>Révolution</b> : renversement brutal d'un régime (en France : 1830 et 1848).<br><b>Monarchie constitutionnelle</b> : roi limité par une constitution (France 1814-1848).<br><b>Barricades</b> : obstacles dressés dans les rues par les insurgés.<br><b>Libéralisme</b> : libertés + pouvoir limité.<br><b>Nationalisme</b> : un État pour chaque nation.</p>",ck:["restauration","revolution","monarchie","barricades"]},
+{h:"La question problématisée en 4 temps",t:"<p>1. <b>Analyser</b> le sujet : dates (1830-1848), lieux (France et Europe), mots-clés (« tournant », « nations »).<br>2. <b>Introduction</b> : contexte (Vienne 1815), problématique, annonce du plan.<br>3. <b>Deux parties</b> avec arguments + exemples <b>datés</b> + vocabulaire du cours.<br>4. <b>Conclusion</b> : répondre clairement, avec nuance, puis ouvrir (1861, 1871).</p>",ck:["methode"]},
+{h:"Le plan du sujet",t:"<p><b>I. 1830 : un premier tournant, mais limité.</b> Succès : Trois Glorieuses, Grèce, Belgique. Limites : vote censitaire, Pologne écrasée, Italie divisée.</p><p><b>II. 1848 : un tournant plus profond, mais inachevé.</b> Avancées : IIe République, suffrage universel masculin, abolition de l'esclavage, printemps des peuples. Limites : Juin 1848, échecs à Francfort, en Italie et en Hongrie.</p><p>Le plan détaillé est dans l'onglet Mémo, tout en bas.</p>",
+ dv:{q:"Quelle est la réponse au sujet, en une phrase ?",a:"1830-1848 est un vrai tournant pour les idées (libertés, nations, suffrage universel en France), mais pas encore pour les États : en 1849, la plupart des nations n'ont toujours pas d'État."}},
+{h:"Retiens l'essentiel",r:["Restauration, révolution, monarchie constitutionnelle, barricades, libéralisme, nationalisme : je sais définir chaque mot en une phrase.","Question problématisée : analyser, introduction (problématique + plan), deux parties avec exemples datés, conclusion qui répond.","Plan du sujet : I. 1830, tournant limité / II. 1848, tournant plus profond mais inachevé."]}]}
+];
+
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const SUB={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","²":"2"};
+const base=s=>String(s).replace(/[₀-₉²]/g,c=>SUB[c]).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const norm=s=>base(s).replace(/[^a-z0-9,.]/g,"");
+const txt=s=>" "+base(s).replace(/[’']/g," ").replace(/[^a-z0-9%,.]+/g," ").replace(/ %/g,"%").replace(/ \+ /g," ").trim()+" ";
+const has=(t,k)=>t.includes(" "+k);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VN=V.map(v=>[v,norm(v)]);
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[n]}
+// Vérifie l'orthographe des mots du cours et renvoie le texte corrigé pour l'analyse
+function spell(raw){
+ const msgs=[],seen=new Set();let t=txt(raw);
+ for(const w of raw.match(/[\p{L}]+/gu)||[]){
+  if(w.length<5)continue;const wl=w.toLowerCase(),wn=norm(w);if(seen.has(wl))continue;seen.add(wl);
+  const ex=VN.find(([,n])=>n==wn);
+  if(ex){if(/[^a-z]/.test(ex[0])&&wl!==ex[0])msgs.push(`« ${esc(w)} » s'écrit « ${esc(ex[0])} » (attention aux accents)`);continue}
+  if(VN.some(([,n])=>n==wn+"s"||n+"s"==wn||n==wn+"e"||n+"e"==wn))continue;
+  let best=null,bd=9;for(const [v,n] of VN){const d=lev(wn,n);if(d<bd){bd=d;best=[v,n]}}
+  if(best&&bd<=(wn.length>=8?2:1)){msgs.push(`« ${esc(w)} » → « ${esc(best[0])} »`);t=t.split(" "+wn).join(" "+best[1])}
+ }
+ return {msgs,t}}
+function analyse(o,raw){
+ const {msgs,t}=spell(raw),words=raw.trim().split(/\s+/).length;
+ const hit=x=>x.k.some(k=>has(t,k));
+ const req=o.i.filter(x=>!x.o),got=req.filter(hit),miss=req.filter(x=>!hit(x)),bonus=o.i.filter(x=>x.o&&!hit(x));
+ const traps=(o.pg||[]).filter(([ks])=>ks.some(k=>has(t,k))).map(x=>x[1]);
+ const r=got.length/req.length;let pts=r==1?1:r>=.5?.5:0;if(traps.length&&pts==1)pts=.5;
+ const tips=[];
+ if(words<4)tips.push("Réponds avec une phrase complète : c'est ce qu'on attend au contrôle.");
+ else{if(/^[a-zà-ÿ]/.test(raw.trim()))tips.push("Commence ta phrase par une majuscule.");if(!/[.!?]$/.test(raw.trim()))tips.push("N'oublie pas le point à la fin de la phrase.")}
+ const v=pts==1?pick(["Excellente réponse !","Réponse complète, bravo !","C'est exactement ça !"]):pts>0?pick(["Bon début, mais c'est incomplet.","Tu es sur la bonne piste.","Presque, il manque quelque chose."]):pick(["Ce n'est pas encore ça.","Réponse à revoir.","Pas tout à fait."]);
+ const L=(h,a)=>a.length?`<p><strong>${h}</strong></p><ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`:"";
+ const html=`<b>${v}</b>`+L("Bien vu :",got.map(x=>esc(x.n)))+L("Il manque :",miss.map(x=>esc(x.n)))+L("Attention :",traps.map(esc))
+  +L("Pour une réponse parfaite, ajoute :",bonus.map(x=>esc(x.n)))+L("Orthographe :",msgs)+L("Rédaction :",tips.map(esc))
+  +`<p class="model"><strong>Réponse modèle :</strong> ${esc(o.e)}</p>`;
+ return {pts,html}}
+// ===== Moteur d'apprentissage =====
+const $=s=>document.querySelector(s),app=$("#app");
+const PC={1:"#0b8f8f",2:"#6f8c0a",3:"#d9480f",4:"#2b8a3e"};
+const PF={1:"rgba(12,165,165,.32)",2:"rgba(163,198,20,.40)",3:"rgba(247,103,7,.30)",4:"rgba(47,158,68,.32)"};
+const FL={qcm:"QCM",vf:"Vrai ou faux",trou:"Mot à compléter",ouvert:"Réponse rédigée",schema:"Schéma",assoc:"Association"};
+const FLONG={qcm:"les questions à choix",vf:"le vrai ou faux",trou:"les mots à compléter",ouvert:"les réponses rédigées",schema:"les schémas",assoc:"les associations"};
+const GOOD=["Bravo !","Exact !","Bien joué !","Parfait !","C'est ça !"];
+const fmt2=n=>(Math.round(n*10)/10).toLocaleString("fr-FR");
+const figOK=k=>!!(k&&typeof FIG!="undefined"&&FIG[k]);
+B.forEach((b,i)=>{Object.assign(b,X[i]);b.qcm=b.v.filter(x=>x.q);b.vf=b.v.filter(x=>x.vf);b.trou=b.v.filter(x=>x.trou);b.ouv=[]});
+const BY={};B.forEach(b=>BY[b.id]=b);
+O.forEach((o,i)=>{o.n=ON[i];if(BY[o.n])BY[o.n].ouv.push(o)});
+
+// --- Sauvegarde locale (facultative : tout marche sans) ---
+const KEY="quizHistH2.v1";let S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ if(!S||typeof S!="object"||!S.it||typeof S.it!="object")S={it:{},fs:{},fr:{},n:0};S.fs=S.fs||{};S.fr=S.fr||{};if(!S.les||typeof S.les!="object")S.les={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const ST=id=>{let s=S.it[id];if(!s||typeof s!="object")s=S.it[id]={b:0,s:0,k:0,d:0,lf:""};return s};
+const IV=[0,5*6e4,20*36e5,3*864e5,7*864e5,21*864e5]; // intervalles de la répétition espacée (boîtes 0 à 5)
+
+// --- Niveaux & formats ---
+const MODES={
+ smart:{n:"Parcours intelligent",d:"Les questions commencent simples et deviennent plus dures au fil de tes progrès. Ce que tu rates revient plus tard, posé autrement."},
+ facile:{n:"Facile",d:"QCM à 3 choix, vrai ou faux, schémas et associations.",f:["qcm","vf","schema","assoc"]},
+ moyen:{n:"Moyen",d:"QCM, vrai ou faux, schémas, associations et mots à compléter.",f:["qcm","vf","schema","assoc","trou"]},
+ difficile:{n:"Difficile",d:"Tu rédiges tes réponses toi-même, et le quiz te dit ce qui manque.",f:["ouvert","trou"]}};
+const LV=[["schema","qcm","assoc","vf"],["qcm","vf","schema","trou"],["trou","schema","ouvert","qcm"],["ouvert","trou","schema"]];
+function avail(b,f){switch(f){case"qcm":return b.qcm.length>0;case"vf":return b.vf.length>0;case"trou":return b.trou.length>0;case"ouvert":return b.ouv.length>0;case"schema":return figOK(b.f)&&!!(b.L&&b.L.length);case"assoc":return true}return false}
+const rate=o=>Array.isArray(o)&&o[1]>0?(o[0]+1)/(o[1]+2):.5;
+function chooseFmt(b,lvl){
+ const md=PATHCTX?(PATHCTX.mode||"smart"):mode,smart=md=="smart";const list=smart?LV[Math.max(0,Math.min(3,lvl))]:MODES[md].f;
+ let c=list.filter(f=>avail(b,f));
+ if(!c.length)c=["qcm","vf","trou"].filter(f=>avail(b,f));
+ if(!c.length)c=["assoc"];
+ const l2=lastF.slice(-2);
+ const w=c.map((f,i)=>(.3+rate(S.fs[f])+rate(S.fr[f]))*(smart?1.6-.3*i:1)*(c.length>1&&l2.length==2&&l2[0]==f&&l2[1]==f?.15:1));
+ let r=Math.random()*w.reduce((a,x)=>a+x,0);for(let i=0;i<c.length;i++){r-=w[i];if(r<=0)return c[i]}return c[c.length-1]}
+
+// --- Session ---
+let mode="smart",sel=new Set([1,2,3,4]),Q=[],cur=null,sc=0,done=0,streak=0,best=0,missed=[],lastF=[],t0=0;
+try{const m=localStorage.getItem(KEY+".mode");if(MODES[m])mode=m}catch(e){}
+const SIZE=10;
+const pool=()=>B.filter(b=>sel.has(b.p));
+function interleave(a){const out=[];a=a.slice();while(a.length){let i=a.findIndex(x=>!out.length||x.p!=out[out.length-1].p);if(i<0)i=0;out.push(a.splice(i,1)[0])}return out}
+function startSession(){
+ PATHCTX=null;
+ const now=Date.now(),pl=pool();
+ const due=pl.filter(b=>ST(b.id).s>0&&ST(b.id).d<=now).sort((a,c)=>ST(a.id).b-ST(c.id).b||ST(a.id).d-ST(c.id).d);
+ const fresh=sh(pl.filter(b=>ST(b.id).s==0));
+ const later=pl.filter(b=>ST(b.id).s>0&&ST(b.id).d>now).sort((a,c)=>ST(a.id).d-ST(c.id).d);
+ Q=interleave(sh([...due,...fresh,...later].slice(0,SIZE))).map(b=>({id:b.id,r:0}));
+ sc=0;done=0;streak=0;best=0;missed=[];lastF=[];setTab("rev");next()}
+function next(){
+ if(!Q.length)return end();
+ cur=Q.shift();const b=BY[cur.id];
+ const md=PATHCTX?(PATHCTX.mode||"smart"):mode;const lvl=md=="smart"?ST(b.id).b-cur.r*2+(PATHCTX?PATHCTX.bonus:0):0;
+ const f=chooseFmt(b,lvl);
+ ({qcm:askQcm,vf:askVf,trou:askTrou,ouvert:askOuvert,schema:askSchema,assoc:askAssoc})[f](b,f);
+ const top=app.getBoundingClientRect().top;if(top<0)app.scrollIntoView({block:"start"});
+ const first=app.querySelector("textarea,input[type=text]");if(first&&matchMedia("(hover:hover)").matches)first.focus({preventScroll:true})}
+function frame(b,f,body){
+ const tot=done+Q.length+1;
+ app.innerHTML=`<div class="meta"><span>Question ${done+1} · encore ${Q.length}</span><span>${streak>=3?`${streak} d'affilée · `:""}Score ${fmt2(sc)}</span></div>
+<div class="prog"><i style="width:${done/tot*100}%"></i></div>
+<div class="card qcard" style="--pc:${PC[b.p]}"><div class="tags"><span class="tag">${FL[f]}</span><span class="ptag">Partie ${b.p} · ${esc(P[b.p])}</span>${cur.r?'<span class="rtag">On réessaie</span>':""}</div>${body}<div class="fb" id="fb" aria-live="polite"></div><div id="nx"></div></div>`;
+ t0=Date.now()}
+const optBtns=(opts,ans)=>`<div class="opts">${opts.map((x,i)=>`<button class="opt" type="button" data-ok="${x===ans?1:0}"><span class="k">${i+1}</span><span>${esc(x)}</span></button>`).join("")}</div>`;
+function bindOpts(b,f,ans){
+ const bs=[...app.querySelectorAll(".opts .opt")];
+ bs.forEach(x=>x.addEventListener("click",()=>{if(x.disabled)return;const ok=x.dataset.ok=="1";
+  bs.forEach(o=>{o.disabled=true;if(o.dataset.ok=="1")o.classList.add("ok")});if(!ok)x.classList.add("ko");
+  const fg=app.querySelector(".fig.hide");if(fg)fg.classList.remove("hide");
+  resolve(b,f,ok?1:0,`<b>${ok?pick(GOOD):"Pas tout à fait. Réponse : "+esc(ans)}</b>`)}))}
+function askQcm(b,f){const v=pick(b.qcm);const o=sh([v.a,...sh(v.w).slice(0,mode=="facile"?2:3)]);
+ frame(b,f,`<p class="q">${esc(v.q)}</p>${optBtns(o,v.a)}`);bindOpts(b,f,v.a)}
+function askVf(b,f){const v=pick(b.vf);const a=v.t?"Vrai":"Faux";
+ frame(b,f,`<p class="q">${esc(v.vf)}</p>${optBtns(["Vrai","Faux"],a)}`);bindOpts(b,f,a)}
+function askSchema(b,f){
+ const N=FIGL[b.f],ks=Object.keys(N),L=pick(b.L);let q,o,a;
+ if(ks.length<2||Math.random()<.55){
+  let others=ks.filter(k=>k!=L).map(k=>N[k]);
+  if(others.length<2)others=others.concat(sh(Object.keys(FIGL).filter(k=>k!=b.f).flatMap(k=>Object.values(FIGL[k]))).slice(0,3-others.length));
+  a=N[L];o=sh([a,...sh(others).slice(0,3)]);q=`Sur la frise, que représente la lettre <span class="lt">${L}</span> ?`;
+ }else{a=L;o=ks.slice(0,5);q=`Sur la frise, quelle lettre correspond à « ${esc(N[L])} » ?`}
+ frame(b,f,`<figure class="fig hide" aria-label="${esc(FIGT[b.f])}">${FIG[b.f]}</figure><p class="q">${q}</p>${optBtns(o,a)}`);bindOpts(b,f,a)}
+function askTrou(b,f){const v=pick(b.trou);cur.v=v;
+ frame(b,f,`<p class="q">${esc(v.trou)}</p><form id="fm" autocomplete="off"><input type="text" id="tx" aria-label="Ta réponse" placeholder="Ta réponse" autocapitalize="off" spellcheck="false"><button class="btn">Valider</button></form>`);
+ $("#fm").addEventListener("submit",e=>{e.preventDefault();const t=$("#tx"),val=t.value.trim();if(!val||t.disabled)return;t.disabled=true;e.target.querySelector("button").remove();
+  const r=checkTrou(v,val);t.classList.add(r.ok?"ok":"ko");
+  resolve(b,f,r.ok?1:0,`<b>${r.ok?pick(GOOD):"Pas tout à fait. Réponse : "+esc(r.ans)}</b>${r.note?`<p>${r.note}</p>`:""}`)})}
+function checkTrou(v,val){
+ const n=norm(val),ans=v.r.find(x=>/[^a-z0-9,.]/.test(x))||v.r[0];
+ for(const r of v.r){const rn=norm(r);
+  if(rn==n)return{ok:true,ans,note:(/[^a-z0-9,.]/i.test(r)&&val.toLowerCase()!==r.toLowerCase()&&base(val)==base(r))?`Attention aux accents : on écrit « ${esc(r)} ».`:""};
+  if(rn.length>=5&&lev(rn,n)<=1)return{ok:true,ans,note:`Attention à l'orthographe : on écrit « ${esc(ans)} ».`}}
+ return{ok:false,ans,note:""}}
+function askOuvert(b,f){const o=pick(b.ouv),q=pick(o.q);cur.o=o;
+ frame(b,f,`<p class="q">${esc(q)}</p><form id="fm" autocomplete="off"><textarea id="tx" rows="4" aria-label="Ta réponse" placeholder="Écris ta réponse en une ou deux phrases…"></textarea><button class="btn">Valider</button></form>`);
+ $("#fm").addEventListener("submit",e=>{e.preventDefault();const t=$("#tx"),val=t.value.trim();if(!val||t.disabled)return;t.disabled=true;e.target.querySelector("button").remove();
+  const r=analyse(o,val);resolve(b,f,r.pts,r.html,true)})}
+function askAssoc(b,f){
+ let others=sh(pool().filter(x=>x.id!=b.id&&x.t!=b.t));if(others.length<3)others=others.concat(sh(B.filter(x=>x.id!=b.id&&!others.includes(x))));
+ const items=sh([b,...others.slice(0,3)]),defs=sh(items);
+ frame(b,f,`<p class="q">Relie chaque mot à sa définition</p><p class="hint">Touche un mot, puis sa définition.</p>
+<div class="assoc"><div class="col cl">${items.map(x=>`<button class="opt at" type="button" data-id="${x.id}">${esc(x.t)}</button>`).join("")}</div><div class="col cr">${defs.map(x=>`<button class="opt ad" type="button" data-id="${x.id}">${esc(x.d)}</button>`).join("")}</div></div>`);
+ let sa=null,sd=null,err=0,errMain=0,left=items.length;
+ const tryPair=()=>{if(!sa||!sd)return;const A=sa,D=sd;sa=sd=null;A.classList.remove("sel");D.classList.remove("sel");
+  if(A.dataset.id==D.dataset.id){A.disabled=D.disabled=true;A.classList.add("ok");D.classList.add("ok");left--;
+   if(!left){const pts=err==0?1:err==1?.5:0;
+    resolve(b,f,pts,`<b>${pts==1?"Sans faute, bravo !":pts>0?"Presque : une seule erreur.":"Plusieurs erreurs : relis bien les définitions ci-dessous."}</b><ul class="pairs">${items.map(x=>`<li><strong>${esc(x.t)}</strong> : ${esc(x.d)}</li>`).join("")}</ul>`)}}
+  else{err++;if(A.dataset.id==b.id||D.dataset.id==b.id)errMain++;A.classList.add("ko");D.classList.add("ko");setTimeout(()=>{A.classList.remove("ko");D.classList.remove("ko")},650)}};
+ app.querySelectorAll(".at").forEach(x=>x.addEventListener("click",()=>{if(x.disabled)return;if(sa)sa.classList.remove("sel");sa=x;x.classList.add("sel");tryPair()}));
+ app.querySelectorAll(".ad").forEach(x=>x.addEventListener("click",()=>{if(x.disabled)return;if(sd)sd.classList.remove("sel");sd=x;x.classList.add("sel");tryPair()}))}
+function resolve(b,f,pts,head,isOpen){
+ pathTrack(pts);const ok=pts>=1,st=ST(b.id);
+ if(st.s>0&&st.lf){const r=S.fr[st.lf]||(S.fr[st.lf]=[0,0]);r[0]+=ok?1:0;r[1]++} // la forme précédente a-t-elle permis de retenir ?
+ const fs=S.fs[f]||(S.fs[f]=[0,0]);fs[0]+=pts;fs[1]++;
+ st.s++;st.lf=f;
+ if(ok){st.k++;st.b=cur.r?Math.max(Math.min(st.b,1),1):Math.min(5,st.b+1)}else st.b=pts>0?Math.max(0,st.b-1):0;
+ st.d=Date.now()+IV[st.b];save();
+ sc+=pts;done++;lastF.push(f);
+ if(ok){streak++;best=Math.max(best,streak)}else streak=0;
+ let again=false;
+ if(!ok){if(!missed.includes(b.id))missed.push(b.id);if(cur.r<2){Q.splice(Math.min(2,Q.length),0,{id:b.id,r:cur.r+1});again=true}}
+ const fb=$("#fb");fb.className="fb "+(ok?"ok":pts>0?"mid":"ko");
+ const showFig=figOK(b.f)&&f!="schema"&&(!ok||Math.random()<.35);
+ fb.innerHTML=head+(isOpen?"":`<p>${esc(b.e)}</p>`)
+  +(b.m?`<p class="memo"><strong>Pour retenir :</strong> ${esc(b.m)}</p>`:"")
+  +(showFig?`<figure class="fig small">${FIG[b.f]}</figure>`:"")
+  +(again?`<p class="again">Tu retomberas sur cette question un peu plus loin, posée autrement.</p>`:"")
+  +(ok&&(streak==5||streak==10||streak==15)?`<p class="again">${streak} bonnes réponses d'affilée, continue comme ça !</p>`:"");
+ $("#nx").innerHTML=`<button class="btn" id="nextq" type="button">${Q.length?"Question suivante":"Voir mon bilan"}</button>`;
+ const g=$("#nextq");g.addEventListener("click",next);if(matchMedia("(hover:hover)").matches)g.focus({preventScroll:true})}
+function bestFormat(){
+ const tot=Object.values(S.fs).reduce((a,x)=>a+(Array.isArray(x)?x[1]:0),0);if(tot<8)return null;
+ let bf=null,bv=-1;for(const f in FL){const x=S.fs[f];if(!Array.isArray(x)||x[1]<2)continue;const v=rate(x)+rate(S.fr[f]);if(v>bv){bv=v;bf=f}}return bf}
+function end(){
+ if(PATHCTX)return pathEnd();
+ S.n=(S.n||0)+1;save();
+ const pct=done?sc/done*100:0,bf=bestFormat(),mast=B.filter(b=>ST(b.id).b>=3).length;
+ const msg=pct>=90?"Excellent, tu connais très bien ces notions !":pct>=70?"Très bien, encore un petit effort et c'est parfait.":pct>=50?"C'est en bonne voie, fais une autre série.":"Relis le Mémo puis refais une série. Les erreurs font partie de l'apprentissage.";
+ app.innerHTML=`<div class="card endc"><span class="tag">Bilan de la série</span><div class="score">${fmt2(sc)} / ${done}</div><p class="q">${msg}</p>
+<div class="stats"><div><strong>${best}</strong><span>bonnes réponses d'affilée au maximum</span></div><div><strong>${mast} / ${B.length}</strong><span>notions bien sues</span></div></div>
+<p class="prof">${bf?`Tu retiens le mieux avec <strong>${FLONG[bf]}</strong> , alors le parcours intelligent t'en proposera plus souvent.`:"Après une ou deux séries de plus, le quiz saura quel type de question t'aide le plus."}</p>
+${missed.length?`<h3>À revoir</h3><div class="miss">${missed.map(id=>{const b=BY[id];return`<div class="mi" style="--pc:${PC[b.p]}"><strong>${esc(b.t)}</strong><p>${esc(b.e)}</p>${b.m?`<p class="memo">${esc(b.m)}</p>`:""}</div>`}).join("")}</div>`:""}
+<div class="row"><button class="btn" id="again" type="button">Série suivante</button><button class="btn alt" id="tomemo" type="button">Revoir le mémo</button><button class="btn alt" id="tohome" type="button">Accueil</button></div></div>`;
+ $("#again").addEventListener("click",startSession);$("#tomemo").addEventListener("click",memo);$("#tohome").addEventListener("click",home);
+ window.scrollTo({top:0})}
+
+// --- Accueil & mémo ---
+const SUJET=`<section class="msec" style="--pc:#1f4e9c"><h2>Le sujet du devoir : plan modèle</h2>
+<div class="mn"><strong>Sujet</strong><p>Dans quelle mesure la période 1830-1848 marque-t-elle un tournant pour les nations en France et en Europe ? (conséquences et limites des révolutions de 1830 et 1848)</p></div>
+<div class="mn"><strong>Introduction</strong><p>En 1815, le congrès de Vienne restaure les monarchies et ignore les peuples. Mais les idées libérales et nationales, héritées de la Révolution, progressent. Problématique : les révolutions de 1830 et 1848 permettent-elles vraiment aux nations et aux libertés de s'imposer ? Annonce du plan : 1830, puis 1848.</p></div>
+<div class="mn"><strong>I. 1830 : un premier tournant, mais limité</strong><p><b>Succès :</b> Trois Glorieuses (27-29 juillet 1830), Charles X renversé, Louis-Philippe « roi des Français », monarchie plus libérale. Indépendance de la Grèce (1830, après Chios en 1822) et de la Belgique (1830-1831).</p><p><b>Limites :</b> vote toujours censitaire en France. Soulèvement polonais écrasé par la Russie (1831). Italie et Allemagne toujours divisées (Mazzini fonde la Jeune Italie en 1831).</p></div>
+<div class="mn"><strong>II. 1848 : le printemps des peuples, un tournant plus profond mais inachevé</strong><p><b>Conséquences :</b> en France, révolution de février 1848, IIe République, suffrage universel masculin, abolition de l'esclavage. En Europe, Metternich chassé de Vienne, Parlement de Francfort, révoltes italiennes, abolition du servage en Autriche.</p><p><b>Limites :</b> journées de Juin 1848 réprimées, élection de Louis-Napoléon Bonaparte. Échecs en 1849 : République romaine écrasée, roi de Prusse qui refuse la couronne, Hongrie écrasée avec l'aide russe.</p></div>
+<div class="mn"><strong>Conclusion</strong><p>1830-1848 est un tournant pour les idées (libéralisme, nationalisme, suffrage universel en France), mais pas encore pour les États : la plupart des nations restent sans État en 1849. Ouverture : unités italienne (1861) et allemande (1871).</p></div>
+<button class="btn" type="button" data-train="4">M'entraîner sur la méthode</button></section>`;
+function chips(){
+ return `<div class="bar" id="modes" role="group" aria-label="Niveau">${Object.keys(MODES).map(m=>`<button class="chip" type="button" data-m="${m}" aria-pressed="${m==mode}">${MODES[m].n}</button>`).join("")}</div><p class="mdesc">${MODES[mode].d}</p>
+<h3>Parties du chapitre</h3><div class="bar" id="parts" role="group" aria-label="Parties"><button class="chip" type="button" data-p="0" aria-pressed="${sel.size==4}">Tout le chapitre</button>${Object.keys(P).map(k=>`<button class="chip pc" type="button" style="--pc:${PC[k]}" data-p="${k}" aria-pressed="${sel.size<4&&sel.has(+k)}">${k}. ${esc(P[k])}</button>`).join("")}</div>`}
+function home(){
+ setTab("rev");const now=Date.now(),seen=B.filter(b=>ST(b.id).s>0),dueN=seen.filter(b=>ST(b.id).d<=now&&ST(b.id).b<5).length,mast=B.filter(b=>ST(b.id).b>=3).length;
+ const status=!seen.length?`${B.length} notions à découvrir. Une série prend environ 5 minutes, et les questions changent à chaque fois.`:dueN?`${dueN} notion${dueN>1?"s":""} à revoir maintenant : c'est le bon moment pour les revoir.`:"Rien à revoir pour l'instant. Une nouvelle série t'aidera à consolider.";
+ app.innerHTML=`<div class="card hero"><h2>${seen.length?"On continue ?":"Prêt à réviser ?"}</h2><p>${status}</p><button class="btn big" id="go" type="button">${seen.length?"Lancer une série":"Commencer"}</button></div>
+<p class="legend">Pour apprendre le chapitre étape par étape en 3 soirs, va dans l'onglet <b>Parcours</b>. Ici, tu t'entraînes librement.</p>
+<h3>Niveau</h3>${chips()}
+<h3>Ta progression : ${mast} / ${B.length} notions bien sues</h3>
+<div class="map">${Object.keys(P).map(k=>`<div class="mrow"><span class="mp" style="--pc:${PC[k]}">Partie ${k}</span><div class="tiles">${B.filter(b=>b.p==k).map(b=>{const lv=ST(b.id).b/5;return`<span class="tile" style="--pc:${PC[k]};background:linear-gradient(90deg,${PF[k]} ${lv*100}%,transparent ${lv*100}%)">${esc(b.t)}</span>`}).join("")}</div></div>`).join("")}</div>
+<p class="legend">Plus une case est remplie, mieux tu connais la notion. Ce que tu sais bien revient de moins en moins souvent, ce que tu rates revient vite.</p>
+<details class="reset"><summary>Remettre ma progression à zéro</summary><p>Pratique si quelqu'un d'autre veut utiliser le quiz sur cet appareil.</p><button class="btn alt" id="rz" type="button">Oui, tout effacer</button></details>`;
+ bindChips();$("#go").addEventListener("click",startSession);
+ 
+ $("#rz").addEventListener("click",()=>{S={it:{},fs:{},fr:{},n:0,path:{},les:{}};save();home()})}
+function bindChips(){
+ $("#modes").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;mode=c.dataset.m;try{localStorage.setItem(KEY+".mode",mode)}catch(x){}refreshChips()});
+ $("#parts").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;const p=+c.dataset.p;
+  if(p==0||(sel.size==1&&sel.has(p)))sel=new Set([1,2,3,4]);else{if(sel.size==4)sel=new Set();sel.has(p)?sel.delete(p):sel.add(p);if(!sel.size)sel=new Set([1,2,3,4])}refreshChips()})}
+function refreshChips(){document.querySelectorAll("#modes .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.m==mode));const d=$(".mdesc");if(d)d.textContent=MODES[mode].d;
+ document.querySelectorAll("#parts .chip").forEach(c=>{const p=+c.dataset.p;c.setAttribute("aria-pressed",p==0?sel.size==4:(sel.size<4&&sel.has(p)))})}
+function memo(){
+ setTab("memo");const shown=new Set();
+ app.innerHTML=`<p class="lead">Lis une partie, puis teste-toi tout de suite : c'est en cherchant à se souvenir qu'on retient le mieux.</p>`+Object.keys(P).map(k=>`<section class="msec" style="--pc:${PC[k]}"><h2>Partie ${k} · ${esc(P[k])}</h2>
+${B.filter(b=>b.p==k).map(b=>{let fg="";if(figOK(b.f)&&!shown.has(b.f)){shown.add(b.f);fg=`<figure class="fig"><figcaption>${esc(FIGT[b.f])}</figcaption>${FIG[b.f]}</figure>`}
+ return fg+`<div class="mn"><strong>${esc(b.t)}</strong><p>${esc(b.e)}</p>${b.m?`<p class="memo">${esc(b.m)}</p>`:""}</div>`}).join("")}
+<button class="btn" type="button" data-train="${k}">M'entraîner sur la partie ${k}</button></section>`).join("")+SUJET;
+ app.querySelectorAll("[data-train]").forEach(x=>x.addEventListener("click",()=>{sel=new Set([+x.dataset.train]);startSession()}));
+ window.scrollTo({top:0})}
+
+// --- Cours guidé ---
+function cours(){setTab("cours");const done=S.les||{};
+ app.innerHTML=`<p class="lead">Le chapitre raconté en leçons courtes, avec les frises, des questions pour réfléchir et des petites vérifications. Fais la leçon du soir <b>avant</b> le quiz : le cours sert à comprendre, le quiz à retenir.</p>
+<div class="lessons">${L.map((l,i)=>`<button class="lesson" type="button" data-l="${i}" style="--pc:${PC[l.p]}"><span class="ln">Leçon ${i+1}${done[i]?" · déjà faite":""}</span><strong>${esc(l.h)}</strong><span>${l.c.length} étapes · environ ${l.min} min</span></button>`).join("")}</div>`;
+ app.querySelectorAll("[data-l]").forEach(x=>x.addEventListener("click",()=>lesson(+x.dataset.l,0)));window.scrollTo({top:0})}
+function renderCard(l,c,label,prog,onPrev,onNext,last,back){
+ let h=`<div class="meta"><span>${esc(label)}</span><button class="lnk" id="lback" type="button">${esc(back[0])}</button></div><div class="prog"><i style="width:${prog*100}%"></i></div>
+<article class="card qcard lcard" style="--pc:${PC[l.p]}"><span class="ptag">${esc(l.h)}</span><h2>${esc(c.h)}</h2>`;
+ if(c.f&&figOK(c.f))h+=`<figure class="fig">${FIG[c.f]}</figure>`;
+ if(c.t)h+=`<div class="ltxt">${c.t}</div>`;
+ if(c.dv)h+=`<div class="dv"><p class="dvq"><strong>À ton avis :</strong> ${esc(c.dv.q)}</p><p class="hint">Prends quelques secondes pour réfléchir avant de regarder : chercher, même sans trouver, aide à retenir.</p><button class="btn alt rv" type="button">Voir la réponse</button><p class="dva" hidden>${esc(c.dv.a)}</p></div>`;
+ if(c.r)h+=`<div class="dv"><p class="dvq"><strong>Sans regarder :</strong> essaie de redire, dans ta tête ou à voix haute, les ${c.r.length} idées clés.</p><button class="btn alt rv" type="button">Vérifier</button><ol class="dva" hidden>${c.r.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`;
+ let ckb=null,ans="";
+ if(c.ck){const ids=c.ck.filter(id=>BY[id]&&BY[id].qcm.length);if(ids.length){ckb=BY[pick(ids)];const v=pick(ckb.qcm);ans=v.a;const o=sh([v.a,...sh(v.w).slice(0,2)]);
+  h+=`<div class="ck"><p class="dvq"><strong>Petite vérif :</strong> ${esc(v.q)}</p><div class="opts">${o.map((x,k)=>`<button class="opt" type="button" data-ok="${x===v.a?1:0}"><span class="k">${k+1}</span><span>${esc(x)}</span></button>`).join("")}</div><div class="fb" id="fb" aria-live="polite"></div></div>`}}
+ h+=`<div class="row lnav">${onPrev?'<button class="btn alt" id="lprev" type="button">Précédent</button>':"<span></span>"}${onNext?'<button class="btn" id="lnext" type="button">Suivant</button>':`<button class="btn" id="lquiz" type="button">${esc(last[0])}</button>`}</div></article>`;
+ app.innerHTML=h;
+ app.querySelectorAll(".rv").forEach(b=>b.addEventListener("click",()=>{b.nextElementSibling.hidden=false;b.remove()}));
+ if(ckb){const bs=[...app.querySelectorAll(".ck .opt")];bs.forEach(x=>x.addEventListener("click",()=>{if(x.disabled)return;const ok=x.dataset.ok=="1";
+  bs.forEach(o=>{o.disabled=true;if(o.dataset.ok=="1")o.classList.add("ok")});if(!ok)x.classList.add("ko");
+  const fb=$("#fb");fb.className="fb "+(ok?"ok":"ko");fb.innerHTML=`<b>${ok?pick(GOOD):"Pas tout à fait. Réponse : "+esc(ans)}</b><p>${esc(ckb.e)}</p>${ckb.m?`<p class="memo"><strong>Pour retenir :</strong> ${esc(ckb.m)}</p>`:""}`}))}
+ $("#lback").addEventListener("click",back[1]);
+ if(onPrev)$("#lprev").addEventListener("click",onPrev);
+ if(onNext)$("#lnext").addEventListener("click",onNext);else $("#lquiz").addEventListener("click",last[1]);
+ const top=app.getBoundingClientRect().top;if(top<0)app.scrollIntoView({block:"start"})}
+function lesson(i,j){
+ setTab("cours");const l=L[i],last=j==l.c.length-1;
+ if(last){S.les=S.les||{};S.les[i]=true;save()}
+ renderCard(l,l.c[j],`Leçon ${i+1} · étape ${j+1} / ${l.c.length}`,(j+1)/l.c.length,j?()=>lesson(i,j-1):null,last?null:()=>lesson(i,j+1),
+  ["Passer au quiz de cette leçon",()=>{sel=new Set(l.q);PATHCTX=null;startSession()}],["Toutes les leçons",cours])}
+function setTab(t){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.t==t?"page":"false"))}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>b.dataset.t=="memo"?memo():b.dataset.t=="cours"?cours():b.dataset.t=="path"?path():home()));
+document.addEventListener("keydown",e=>{
+ const tg=e.target&&e.target.tagName;const typing=(tg=="INPUT"||tg=="TEXTAREA")&&!e.target.disabled;
+ if(e.key=="Enter"&&!typing){const g=$("#nextq");if(g&&e.target!==g){e.preventDefault();g.click()}return}
+ if(!typing&&(e.key=="ArrowRight"||e.key=="ArrowLeft")){const n=$(e.key=="ArrowRight"?"#lnext":"#lprev");if(n){n.click();return}}
+ if(!typing&&/^[1-9]$/.test(e.key)){const o=[...app.querySelectorAll(".opts .opt")];const x=o[+e.key-1];if(x&&!x.disabled)x.click()}});
+
+try{window.__quiz=()=>cur}catch(e){}
+
+// ===== Parcours en cases (style Duolingo) =====
+// Case « learn » : mini-leçon (cartes du Cours) puis 5 exercices ; « rev » : révision mélangée ; « boss » : le devoir
+const PATH=[
+{id:"n1",k:"learn",soir:1,h:"Le congrès de Vienne",p:1,cards:[[0,0],[0,1]],ids:["vienne","principes","metternich"]},
+{id:"n2",k:"learn",h:"Les peuples oubliés",p:1,cards:[[0,2],[0,3]],ids:["oublies","concert","metternich"]},
+{id:"n3",k:"learn",h:"La Restauration en France",p:1,cards:[[0,4],[0,5]],ids:["louis18","charte","monarchie","charles10","restauration"]},
+{id:"r1",k:"rev",h:"Révision : 1814-1830",p:1,cards:[[0,6]],ids:["vienne","principes","metternich","oublies","concert","louis18","charte","monarchie","charles10","restauration"]},
+{id:"n4",k:"learn",soir:2,h:"Libéralisme et nations",p:2,cards:[[1,0]],ids:["liberalisme","nationalites","nation"]},
+{id:"n5",k:"learn",h:"Les Grecs se libèrent",p:2,cards:[[1,1]],ids:["chios","grece"]},
+{id:"n6",k:"learn",h:"Les Trois Glorieuses",p:2,cards:[[1,2]],ids:["glorieuses","louisphilippe","barricades"]},
+{id:"r2",k:"rev",h:"Révision : idées et 1830",p:2,cards:[],ids:["liberalisme","nationalites","nation","chios","grece","glorieuses","louisphilippe","barricades","vienne","charles10"]},
+{id:"n7",k:"learn",h:"1830 : Belgique et Pologne",p:2,cards:[[1,3]],ids:["belgique","pologne"]},
+{id:"n8",k:"learn",h:"L'Italie rêve d'unité",p:2,cards:[[1,4],[1,5]],ids:["mazzini","risorgimento"]},
+{id:"n9",k:"learn",soir:3,h:"Février 1848 en France",p:3,cards:[[2,0],[2,1]],ids:["fevrier1848","acquis1848","juin1848"]},
+{id:"r3",k:"rev",h:"Révision : de 1830 à 1848",p:3,cards:[],ids:["belgique","pologne","mazzini","risorgimento","fevrier1848","acquis1848","juin1848","grece","glorieuses","oublies"]},
+{id:"n10",k:"learn",h:"Le printemps des peuples",p:3,cards:[[2,2]],ids:["printemps","autriche1848"]},
+{id:"n11",k:"learn",h:"Échecs et bilan de 1848",p:3,cards:[[2,3],[2,4],[2,5]],ids:["francfort","italie1848","bilan1848"]},
+{id:"n12",k:"learn",h:"Les mots du cours",p:4,cards:[[3,0]],ids:["restauration","revolution","monarchie","barricades"]},
+{id:"r4",k:"rev",h:"Grande révision du chapitre",p:4,cards:[],ids:B.map(b=>b.id)},
+{id:"boss",k:"boss",h:"Le devoir",p:4,cards:[[3,1],[3,2],[3,3]],ids:["methode","bilan1848","pologne","fevrier1848","glorieuses"]}
+];
+const NEED={learn:.8,rev:.8,boss:.6,skip:.8},NQ={learn:5,rev:8,boss:4,skip:10};
+let PATHCTX=null;
+const PS=()=>{if(!S.path||typeof S.path!="object")S.path={};return S.path};
+const nodeDone=n=>!!(PS()[n.id]&&PS()[n.id].ok);
+const curIdx=()=>{const i=PATH.findIndex(n=>!nodeDone(n));return i<0?PATH.length:i};
+const nodeDue=n=>nodeDone(n)&&n.ids.some(id=>{const s=ST(id);return s.s>0&&s.b<5&&s.d<=Date.now()});
+function path(){
+ setTab("path");PATHCTX=null;const ci=curIdx(),done=PATH.filter(nodeDone).length;
+ const OFF=[0,55,80,55,0,-55,-80,-55];
+ app.innerHTML=`<div class="phead card"><div><strong>${done} / ${PATH.length} cases validées</strong><span>${ci>=PATH.length?"Parcours terminé, bravo ! Refais les cases marquées « à revoir » pour ne rien oublier.":"Dans chaque case, une courte leçon puis quelques exercices. Il faut 80 % de bonnes réponses pour la valider."}</span></div><div class="prog"><i style="width:${done/PATH.length*100}%"></i></div></div>
+<div class="path">${PATH.map((n,i)=>{const st=i<ci||nodeDone(n)?(nodeDue(n)?"due":"done"):i==ci?"cur":"lock";
+ return (n.soir?`<div class="soirsep"><span>Soir ${n.soir}</span></div>`:"")+`<div class="pn ${st} k-${n.k}" style="--pc:${PC[n.p]};--x:${OFF[i%8]}px"><button type="button" class="pb" data-n="${i}" aria-label="${esc(n.h)}${st=="lock"?" (verrouillée)":""}">${n.k=="boss"?"★":n.k=="rev"?"↻":st=="done"||st=="due"?"✓":st=="lock"?"":i+1}</button><span class="pl">${esc(n.h)}${st=="due"?'<em>à revoir</em>':""}${st=="cur"?'<em class="go">Commencer</em>':""}</span></div>`}).join("")}</div>`;
+ app.querySelectorAll(".pb").forEach(b=>b.addEventListener("click",()=>nodeSheet(+b.dataset.n)));
+ const c=app.querySelector(".pn.cur");if(c&&done>0)c.scrollIntoView({block:"center"});else window.scrollTo({top:0})}
+function nodeSheet(i){
+ const n=PATH[i],ci=curIdx(),locked=i>ci&&!nodeDone(n),ok=nodeDone(n),r=PS()[n.id];
+ const what=n.k=="rev"?`Révision mélangée de ${new Set(n.ids).size} notions déjà vues. ${NQ.rev} questions plus exigeantes.`:n.k=="boss"?"Revois la méthode et le plan, puis rédige tes réponses comme au contrôle. Le quiz te dit ce qui manque.":`Courte leçon (${n.cards.length} carte${n.cards.length>1?"s":""}), puis ${NQ.learn} exercices.`;
+ app.innerHTML=`<button class="lnk" id="pback" type="button">← Parcours</button><div class="card qcard sheet" style="--pc:${PC[n.p]}"><span class="ptag">Case ${i+1} · Partie ${n.p}</span><h2>${esc(n.h)}</h2><p>${what}</p>
+<div class="tiles">${[...new Set(n.ids)].slice(0,12).map(id=>`<span class="tile" style="--pc:${PC[BY[id].p]}">${esc(BY[id].t)}</span>`).join("")}${new Set(n.ids).size>12?`<span class="tile">…</span>`:""}</div>
+${r&&r.best!=null?`<p class="legend">Meilleur score : ${Math.round(r.best*100)} %</p>`:""}
+${locked?`<p class="again">Cette case n'est pas encore ouverte. Termine d'abord les cases précédentes, ou passe un test si tu connais déjà ces notions.</p><div class="row"><button class="btn" id="pskip" type="button">Passer le test pour ouvrir cette case</button></div>`
+ :`<div class="row">${n.cards.length&&n.k!="rev"?`<button class="btn" id="pgo" type="button">${ok?"Revoir la leçon et refaire les exercices":"Commencer"}</button>`:""}<button class="btn ${n.cards.length&&n.k!="rev"?"alt":""}" id="pq" type="button">${ok?"Refaire les exercices":n.k=="rev"?"Commencer la révision":"Passer directement aux exercices"}</button></div>`}</div>`;
+ $("#pback").addEventListener("click",path);
+ const g=$("#pgo");if(g)g.addEventListener("click",()=>nodeLesson(i,0));
+ const q=$("#pq");if(q)q.addEventListener("click",()=>nodeQuiz(i,n.k));
+ const s=$("#pskip");if(s)s.addEventListener("click",()=>nodeQuiz(i,"skip"));
+ window.scrollTo({top:0})}
+function nodeLesson(i,k){
+ const n=PATH[i],[li,cj]=n.cards[k];
+ renderCard(L[li],L[li].c[cj],`Case ${i+1} · carte ${k+1} / ${n.cards.length}`,(k+1)/n.cards.length,
+  k?()=>nodeLesson(i,k-1):null,k<n.cards.length-1?()=>nodeLesson(i,k+1):null,
+  ["Passer aux exercices",()=>nodeQuiz(i,n.k)],["← Parcours",path])}
+function seqOf(ids,n){ids=[...new Set(ids)];let s=[];while(s.length<n)s=s.concat(sh(ids));s=s.slice(0,n);
+ for(let a=1;a<s.length;a++)if(s[a]==s[a-1]){const b=s.findIndex((x,j)=>j>a&&x!=s[a-1]&&(j+1>=s.length||s[j+1]!=s[a]));if(b>0)[s[a],s[b]]=[s[b],s[a]]}return s}
+function nodeQuiz(i,kind){
+ const n=PATH[i];let ids=n.ids;
+ if(kind=="skip"){const ci=curIdx();ids=[].concat(...PATH.slice(ci,i+1).filter(x=>x.k=="learn").map(x=>x.ids));if(!ids.length)ids=n.ids}
+ PATHCTX={i,kind,first:0,ok:0,bonus:kind=="rev"||kind=="skip"?1:0,mode:kind=="boss"?"difficile":null};
+ Q=seqOf(ids,kind=="boss"?Math.min(NQ.boss,new Set(ids).size):NQ[kind]).map(id=>({id,r:0}));
+ if(kind=="boss"){const m=Q.findIndex(x=>x.id=="methode");if(m<0)Q[Q.length-1]={id:"methode",r:0};else if(m!=Q.length-1){const t=Q.splice(m,1)[0];Q.push(t)}}
+ sc=0;done=0;streak=0;best=0;missed=[];lastF=[];setTab("path");next()}
+function pathTrack(pts){if(PATHCTX&&!cur.r){PATHCTX.first++;PATHCTX.ok+=pts}}
+function pathEnd(){
+ const c=PATHCTX,n=PATH[c.i],pct=c.first?c.ok/c.first:0,need=NEED[c.kind],pass=pct>=need-1e-9;
+ S.n=(S.n||0)+1;
+ if(pass){const ci=curIdx(),list=c.kind=="skip"?PATH.slice(Math.min(ci,c.i),c.i+1):[n];
+  for(const x of list){const r=PS()[x.id]||(PS()[x.id]={});r.ok=1;r.at=Date.now();if(x===n)r.best=Math.max(r.best||0,pct)}}
+ else{const r=PS()[n.id]||(PS()[n.id]={});r.best=Math.max(r.best||0,pct)}
+ save();PATHCTX=null;
+ const nxt=curIdx();
+ app.innerHTML=`<div class="card endc ${pass?"win":""}"><span class="tag">${c.kind=="skip"?"Test de passage":n.k=="boss"?"Le devoir":"Case "+(c.i+1)}</span>
+<div class="score">${Math.round(pct*100)} %</div>
+<p class="q">${pass?(c.kind=="skip"?"Test réussi : les cases sont ouvertes !":n.k=="boss"?"Parcours terminé ! Tu es prêt pour le contrôle.":pick(["Case validée !","C'est su, bravo !","Validé, on passe à la suite !"])):`Presque ! Il faut ${Math.round(need*100)} % pour valider. Les questions changent à chaque essai.`}</p>
+${missed.length?`<h3>${pass?"Quelques points à revoir":"À revoir avant de réessayer"}</h3><div class="miss">${missed.map(id=>{const b=BY[id];return`<div class="mi" style="--pc:${PC[b.p]}"><strong>${esc(b.t)}</strong><p>${esc(b.e)}</p>${b.m?`<p class="memo">${esc(b.m)}</p>`:""}</div>`}).join("")}</div>`:""}
+<div class="row">${pass?(nxt<PATH.length?`<button class="btn" id="pnext" type="button">Case suivante</button>`:"")+`<button class="btn alt" id="ppath" type="button">Voir le parcours</button>`:`<button class="btn" id="pretry" type="button">Réessayer</button>${n.cards.length&&n.k!="rev"?`<button class="btn alt" id="plesson" type="button">Revoir la leçon</button>`:""}<button class="btn alt" id="ppath" type="button">Parcours</button>`}</div></div>`;
+ const on=(id,f)=>{const e=$(id);if(e)e.addEventListener("click",f)};
+ on("#pnext",()=>nodeSheet(nxt));on("#ppath",path);on("#pretry",()=>nodeQuiz(c.i,c.kind));on("#plesson",()=>nodeLesson(c.i,0));
+ window.scrollTo({top:0})}
+load();path();
+
+}
+</script>
+</body>
+</html>
