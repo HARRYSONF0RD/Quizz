@@ -95,7 +95,7 @@ body.arr #fire{left:auto;right:22px;bottom:128px}
 </style>
 <div id="game"></div>
 <div class="hud" id="tl"><div id="pos">–</div><div class="chip"><small>Tour</small><b id="lap">1/3</b></div><div class="chip"><small>Temps</small><b id="time">0:00.0</b></div><div class="chip" id="coinsC"><small>Pièces</small><b id="coins">0</b></div></div>
-<div class="hud" id="tr"><div class="row"><span class="chip" id="fpsC"><b id="fps">–</b><small>FPS</small></span><button class="ib" id="ctl" aria-label="Type de commandes">JOY</button><button class="ib" id="fg" aria-label="Images intercalées">FG</button><button class="ib" id="hd" aria-label="Qualité graphique">HD</button><button class="ib" id="mute" aria-label="Son">♪</button><button class="ib" id="pz" aria-label="Pause">II</button></div><canvas id="map" width="248" height="248"></canvas></div>
+<div class="hud" id="tr"><div class="row"><span class="chip" id="fpsC"><b id="fps">–</b><small>FPS</small></span><button class="ib" id="ctl" aria-label="Type de commandes">JOY</button><button class="ib" id="fg" aria-label="Images intercalées">FG</button><button class="ib" id="hd" aria-label="Qualité graphique">HD</button><button class="ib" id="sc" aria-label="Échelle de rendu">100%</button><button class="ib" id="mute" aria-label="Son">♪</button><button class="ib" id="pz" aria-label="Pause">II</button></div><canvas id="map" width="248" height="248"></canvas></div>
 <div class="hud" id="spd"><b id="kmh">0</b><small>km/h</small></div>
 <button class="pad" id="bl" aria-label="Gauche">◀</button>
 <button class="pad" id="br" aria-label="Droite">▶</button>
@@ -564,11 +564,11 @@ let FG=false;try{FG=localStorage.getItem('kart-fg2')==='1'}catch(e){}
 $('fg').classList.toggle('off',!FG);
 let frameRT=new T.WebGLRenderTarget(2,2,{minFilter:T.LinearFilter,magFilter:T.LinearFilter});
 if(LOW&&renderer.capabilities.isWebGL2)frameRT.samples=4; // anti-crénelage matériel, peu coûteux sur GPU mobile
-const blitU={tex:{value:null},warp:{value:0},srgb:{value:0},invVP:{value:new T.Matrix4()},oldVP:{value:new T.Matrix4()},cp:{value:new T.Vector3()}};
+const blitU={up:{value:0},res:{value:new T.Vector2(1,1)},tex:{value:null},warp:{value:0},srgb:{value:0},invVP:{value:new T.Matrix4()},oldVP:{value:new T.Matrix4()},cp:{value:new T.Vector3()}};
 const blitS=new T.Scene(),blitC=new T.OrthographicCamera(-1,1,1,-1,0,1);
 blitS.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:blitU,depthTest:false,depthWrite:false,
   vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
-  fragmentShader:'uniform sampler2D tex;uniform float warp,srgb;uniform mat4 invVP,oldVP;uniform vec3 cp;varying vec2 vUv;vec3 toS(vec3 c){return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}void main(){vec2 uv=vUv;if(warp>.5){vec4 p=invVP*vec4(vUv*2.-1.,0.,1.);vec3 d=normalize(p.xyz/p.w-cp);float t=d.y<-.002?min(-cp.y/d.y,400.):900.;vec4 c=oldVP*vec4(cp+d*t,1.);uv=clamp(c.xy/c.w*.5+.5,.001,.999);}vec3 c=texture2D(tex,uv).rgb;if(srgb>.5)c=toS(c);gl_FragColor=vec4(c,1.);}'})));
+  fragmentShader:'uniform sampler2D tex;uniform float warp,srgb,up;uniform vec2 res;uniform mat4 invVP,oldVP;uniform vec3 cp;varying vec2 vUv;vec3 cr(vec2 uv){vec2 p=uv*res,tc=floor(p-.5)+.5,f=p-tc;vec2 w0=f*(-.5+f*(1.-.5*f)),w1=1.+f*f*(-2.5+1.5*f),w2=f*(.5+f*(2.-1.5*f)),w3=f*f*(-.5+.5*f),w12=w1+w2;vec2 t0=(tc-1.)/res,t3=(tc+2.)/res,t12=(tc+w2/w12)/res;float a=w12.x*w0.y,b=w0.x*w12.y,c=w12.x*w12.y,d=w3.x*w12.y,e=w12.x*w3.y;return(texture2D(tex,vec2(t12.x,t0.y)).rgb*a+texture2D(tex,vec2(t0.x,t12.y)).rgb*b+texture2D(tex,t12).rgb*c+texture2D(tex,vec2(t3.x,t12.y)).rgb*d+texture2D(tex,vec2(t12.x,t3.y)).rgb*e)/(a+b+c+d+e);}vec3 toS(vec3 c){return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}void main(){vec2 uv=vUv;if(warp>.5){vec4 p=invVP*vec4(vUv*2.-1.,0.,1.);vec3 d=normalize(p.xyz/p.w-cp);float t=d.y<-.002?min(-cp.y/d.y,400.):900.;vec4 c=oldVP*vec4(cp+d*t,1.);uv=clamp(c.xy/c.w*.5+.5,.001,.999);}vec3 c=up>.5?cr(uv):texture2D(tex,uv).rgb;if(up>.5){vec2 px=1./res;vec3 n=(texture2D(tex,uv+vec2(px.x,0.)).rgb+texture2D(tex,uv-vec2(px.x,0.)).rgb+texture2D(tex,uv+vec2(0.,px.y)).rgb+texture2D(tex,uv-vec2(0.,px.y)).rgb)*.25;c=max(c+(c-n)*.4,0.);}if(srgb>.5)c=toS(c);gl_FragColor=vec4(c,1.);}'})));
 const curVP=new T.Matrix4();let fgOdd=false,fgOn=false,dispN=0,dispT=0,slowAvg=0;
 function camVP(m){cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();return m.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);}
 function present(dt){
@@ -578,7 +578,7 @@ function present(dt){
   const thz=LOW?Math.min(hz,60):hz;if(slowAvg>1.4/thz&&PR<=(LOW?.6:.8))fgOn=true;else if(slowAvg<.55/thz)fgOn=false;
   fgOdd=FG&&fgOn&&state!=='menu'?!fgOdd:false;
   if(!fgOdd){
-    if(HD){composer.render(dt);blitU.tex.value=composer.readBuffer.texture;blitU.srgb.value=0;}
+    if(HD){composer.render(dt);blitU.tex.value=composer.readBuffer.texture;blitU.srgb.value=0;blitU.up.value=SC<1?1:0;blitU.res.value.set(composer.readBuffer.width,composer.readBuffer.height);}
     else{renderer.setRenderTarget(frameRT);renderer.render(scene,cam);renderer.setRenderTarget(null);blitU.tex.value=frameRT.texture;blitU.srgb.value=1;}
     camVP(blitU.oldVP.value);blitU.warp.value=0;
   }else{
@@ -594,10 +594,13 @@ const slG=new T.BoxGeometry(.02,.02,5),speedL=[];
 function resetLine(m,init){const a=Math.random()*Math.PI*2,r=rnd(2.4,7);m.position.set(Math.cos(a)*r*1.5,Math.sin(a)*r*.75+.4,init?-rnd(3,70):-rnd(55,75));}
 for(let i=0;i<80;i++){const m=new T.Mesh(slG,slM);resetLine(m,true);cam.add(m);speedL.push(m);}
 
+let SC=MOBILE?.85:1;try{const q=+localStorage.getItem('tgp-sc');if([1,.85,.72].includes(q))SC=q}catch(e){}
+$('sc').textContent=Math.round(SC*100)+'%';
+$('sc').addEventListener('click',()=>{const L=[1,.85,.72];SC=L[(L.indexOf(SC)+1)%3];$('sc').textContent=Math.round(SC*100)+'%';try{localStorage.setItem('tgp-sc',SC)}catch(e){}resize();});
 function resize(){
   frameRT.setSize(Math.floor(innerWidth*PR),Math.floor(innerHeight*PR));
-  const w=innerWidth,h=innerHeight;renderer.setPixelRatio(PR);renderer.setSize(w,h);composer.setPixelRatio(PR);composer.setSize(w,h);
-  fxaa.material.uniforms.resolution.value.set(1/(w*PR),1/(h*PR));grade.uniforms.px.value.set(1/(w*PR),1/(h*PR));cam.aspect=w/h;cam.updateProjectionMatrix();
+  const w=innerWidth,h=innerHeight;renderer.setPixelRatio(PR);renderer.setSize(w,h);composer.setPixelRatio(PR*SC);composer.setSize(w,h);
+  fxaa.material.uniforms.resolution.value.set(1/(w*PR*SC),1/(h*PR*SC));grade.uniforms.px.value.set(1/(w*PR*SC),1/(h*PR*SC));cam.aspect=w/h;cam.updateProjectionMatrix();
 }
 addEventListener('resize',resize);
 $('hd').addEventListener('click',()=>{HD=!HD;$('hd').classList.toggle('off',!HD);try{localStorage.setItem('kart-hd',HD?'1':'0')}catch(e){}});
